@@ -10,5 +10,4 @@ const weekdayLong = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturda
 
 String formatDayHeading(DateTime d) =>
     '${weekdayLong[d.weekday - 1]}, ${formatDate(d)}';
-
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
