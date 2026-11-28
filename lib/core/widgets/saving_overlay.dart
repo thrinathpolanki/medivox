@@ -4,7 +4,6 @@ class SavingOverlay extends StatefulWidget {
   @override
   State<SavingOverlay> createState() => _SavingOverlayState();
 }
-
 class _SavingOverlayState extends State<SavingOverlay>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
