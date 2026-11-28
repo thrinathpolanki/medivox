@@ -6,7 +6,6 @@ String formatTime(int hour, int minute) =>
     '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 
 const weekdayLong = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-
 String formatDayHeading(DateTime d) =>
     '${weekdayLong[d.weekday - 1]}, ${formatDate(d)}';
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
