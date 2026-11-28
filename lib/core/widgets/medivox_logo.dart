@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../constants/app_info.dart';
 import '../theme/app_theme.dart';
-
 /// Placeholder vector logo. Replace with the official brand asset when available.
 class MediVoxLogo extends StatelessWidget {
   const MediVoxLogo({super.key, this.size = 48, this.showTagline = false});
