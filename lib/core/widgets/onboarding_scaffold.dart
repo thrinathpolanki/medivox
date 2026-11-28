@@ -15,7 +15,6 @@ class OnboardingScaffold extends StatelessWidget {
     this.secondaryLabel,
     this.onSecondary,
   });
-
   final String title;
   final String? subtitle;
   final Widget child;
