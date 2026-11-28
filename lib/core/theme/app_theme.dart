@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 class AppColors {
   static const teal = Color(0xFF159B9B);
   static const navy = Color(0xFF102C50);
