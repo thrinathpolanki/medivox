@@ -8,7 +8,6 @@ class AppColors {
   static const warning = Color(0xFFE6A23C);
   static const error = Color(0xFFD9534F);
 }
-
 class AppTheme {
   /// In high-contrast mode the primary colour switches from teal to navy,
   /// because white text on #159B9B is only ~3.4:1.
