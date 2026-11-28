@@ -26,7 +26,6 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget? bottom; // fixed area above the button (e.g. checkbox)
   final String? secondaryLabel;
   final VoidCallback? onSecondary;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
