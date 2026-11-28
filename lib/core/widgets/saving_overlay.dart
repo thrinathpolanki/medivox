@@ -9,7 +9,6 @@ class _SavingOverlayState extends State<SavingOverlay>
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
-
   @override
   void initState() {
     super.initState();
