@@ -23,7 +23,6 @@ class _SavingOverlayState extends State<SavingOverlay>
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
   }
-
   @override
   void dispose() {
     _controller.dispose();
