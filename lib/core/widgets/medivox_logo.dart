@@ -6,7 +6,6 @@ class MediVoxLogo extends StatelessWidget {
   const MediVoxLogo({super.key, this.size = 48, this.showTagline = false});
   final double size;
   final bool showTagline;
-
   @override
   Widget build(BuildContext context) {
     return Semantics(
