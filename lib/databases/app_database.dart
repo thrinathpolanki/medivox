@@ -20,7 +20,6 @@ class AppDatabase extends _$AppDatabase {
           // talk to the same database connection.
           native: const DriftNativeOptions(shareAcrossIsolates: true),
         ));
-
   @override
   int get schemaVersion => 1;
 
