@@ -1,5 +1,4 @@
 import 'package:drift/drift.dart';
-
 @DataClassName('UserProfile')
 class UserProfiles extends Table {
   TextColumn get userId => text()();
