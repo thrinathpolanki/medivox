@@ -28,7 +28,6 @@ class _SavingOverlayState extends State<SavingOverlay>
     _controller.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     return Container(
