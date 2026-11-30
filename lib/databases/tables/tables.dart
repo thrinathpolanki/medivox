@@ -86,7 +86,6 @@ class DoseHistoryEntries extends Table {
       'REFERENCES medication_schedules (schedule_id) ON DELETE SET NULL')();
   DateTimeColumn get scheduledAt => dateTime()();
   DateTimeColumn get actionAt => dateTime().nullable()();
-  // pending | taken | snoozed | skipped | missed
   TextColumn get status => text().withDefault(const Constant('pending'))();
   TextColumn get notes => text().nullable()();
   @override
