@@ -99,7 +99,7 @@ class SyncQueueEntries extends Table {
   IntColumn get syncId => integer().autoIncrement()();
   TextColumn get entityType => text()();
   TextColumn get entityId => text()();
-  TextColumn get operation => text()(); // upsert | delete
+  TextColumn get operation => text()();
   IntColumn get revision => integer()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get retryCount => integer().withDefault(const Constant(0))();
