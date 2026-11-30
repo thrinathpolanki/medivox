@@ -92,7 +92,6 @@ class DoseHistoryEntries extends Table {
   @override
   Set<Column> get primaryKey => {doseId};
 }
-/// Created now; used by the sync manager in Google mode (Milestone 5).
 @DataClassName('SyncQueueItem')
 class SyncQueueEntries extends Table {
   @override
