@@ -73,7 +73,6 @@ class MedicationSchedules extends Table {
   @override
   Set<Column> get primaryKey => {scheduleId};
 }
-
 /// Created now so the schema is stable; used from Milestone 3 (reminders).
 @DataClassName('DoseRecord')
 @TableIndex(name: 'idx_dose_medicine', columns: {#medicineId})
