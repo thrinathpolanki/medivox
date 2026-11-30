@@ -43,7 +43,7 @@ class MedicineImages extends Table {
   TextColumn get imageId => text()();
   TextColumn get medicineId =>
       text().customConstraint('NOT NULL REFERENCES medicines (medicine_id) ON DELETE CASCADE')();
-  TextColumn get imageType => text()(); // strip_front | strip_back | tablet
+  TextColumn get imageType => text()();
   IntColumn get imageSequence => integer()();
   TextColumn get localPath => text()();
   TextColumn get cloudPath => text().nullable()();
