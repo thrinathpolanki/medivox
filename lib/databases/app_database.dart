@@ -13,7 +13,6 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
   /// Opens the on-device SQLite database. (Encryption at rest, e.g. SQLCipher,
-
   AppDatabase.open() : super(driftDatabase(
           name: 'medivox',
           // Shared so the notification-action background isolate and the UI
