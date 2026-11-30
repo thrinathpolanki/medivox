@@ -65,7 +65,7 @@ class MedicationSchedules extends Table {
   TextColumn get time => text()();
   TextColumn get dosage => text()();
   TextColumn get foodInstruction => text()();
-  TextColumn get repeatRule => text()(); // 7 chars Mon..Sun, '1' = repeat
+  TextColumn get repeatRule => text()();
   TextColumn get timezone => text().nullable()();
   DateTimeColumn get startDate => dateTime()();
   DateTimeColumn get endDate => dateTime().nullable()();
