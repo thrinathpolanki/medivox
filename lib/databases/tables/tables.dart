@@ -55,7 +55,6 @@ class MedicineImages extends Table {
         {medicineId, imageType, imageSequence}
       ];
 }
-
 @DataClassName('MedicationSchedule')
 @TableIndex(name: 'idx_schedules_medicine', columns: {#medicineId})
 class MedicationSchedules extends Table {
