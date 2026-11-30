@@ -9,7 +9,6 @@ class UserProfiles extends Table {
   @override
   Set<Column> get primaryKey => {userId};
 }
-
 @DataClassName('Medicine')
 @TableIndex(name: 'idx_medicines_user', columns: {#userId})
 @TableIndex(name: 'idx_medicines_name', columns: {#medicineName})
