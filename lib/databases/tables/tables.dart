@@ -61,7 +61,7 @@ class MedicationSchedules extends Table {
   TextColumn get scheduleId => text()();
   TextColumn get medicineId =>
       text().customConstraint('NOT NULL REFERENCES medicines (medicine_id) ON DELETE CASCADE')();
-  TextColumn get period => text()(); // morning|afternoon|night|custom
+  TextColumn get period => text()();
   TextColumn get time => text()();
   TextColumn get dosage => text()();
   TextColumn get foodInstruction => text()();
