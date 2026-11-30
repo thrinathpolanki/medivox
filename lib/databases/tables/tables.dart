@@ -37,7 +37,6 @@ class Medicines extends Table {
   @override
   Set<Column> get primaryKey => {medicineId};
 }
-
 @DataClassName('MedicineImage')
 @TableIndex(name: 'idx_images_medicine', columns: {#medicineId})
 class MedicineImages extends Table {
