@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/medivox_logo.dart';
-import '../../localization/language_registry.dart';
+import '../../../l10n/app_strings.g.dart';
+import '../../../l10n/l10n_labels.dart';
+import '../../../l10n/l10n_scope.dart';
+import '../../medicine/domain/medicine_plan.dart';
 import '../../../core/constants/app_info.dart';
 import '../../../core/utils/format.dart';
 import '../../adherence/domain/adherence_stats.dart';
@@ -25,29 +28,40 @@ class HomeScreen extends ConsumerWidget {
 
   // (icon, label, route). A null route means the feature is not built yet.
   static const _tiles = <(IconData, String, String?)>[
-    (Icons.camera_alt, 'Scan Medicine', '/scan'),
-    (Icons.add_circle_outline, 'Add Medicine', '/medicines/add'),
-    (Icons.medication, 'My Medicines', '/medicines'),
-    (Icons.calendar_today, "Today's Schedule", '/schedule'),
-    (Icons.notifications_active, 'Reminders', '/reminders'),
-    (Icons.insights, 'Reports', '/reports'),
-    (Icons.document_scanner, 'Read Packaging', '/packaging'),
-    (Icons.mic, 'Voice Assistant', '/voice'),
+    (Icons.camera_alt, 'scan', '/scan'),
+    (Icons.add_circle_outline, 'add', '/medicines/add'),
+    (Icons.medication, 'meds', '/medicines'),
+    (Icons.calendar_today, 'schedule', '/schedule'),
+    (Icons.notifications_active, 'reminders', '/reminders'),
+    (Icons.insights, 'reports', '/reports'),
+    (Icons.document_scanner, 'packaging', '/packaging'),
+    (Icons.mic, 'voice', '/voice'),
   ];
 
-  String _greeting() {
+  String _greeting(AppL10n l) {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Good morning';
-    if (h < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return l.greetMorning;
+    if (h < 17) return l.greetAfternoon;
+    return l.greetEvening;
   }
+
+  String _label(AppL10n l, String key) => switch (key) {
+        'scan' => l.homeScan,
+        'add' => l.homeAdd,
+        'meds' => l.homeMyMedicines,
+        'schedule' => l.homeSchedule,
+        'reminders' => l.homeReminders,
+        'reports' => l.homeReports,
+        'packaging' => l.homeReadPackaging,
+        _ => l.homeVoice,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(settingsProvider);
+    final l = L10n.of(context);
     final now = DateTime.now();
-    final date =
-        '${_days[now.weekday - 1]}, ${now.day} ${_months[now.month - 1]} ${now.year}';
+    final date = '${l.weekday(now.weekday - 1)}, ${now.day}/${now.month}/${now.year}';
     final name = (s.displayName == null || s.displayName!.isEmpty)
         ? ''
         : ', ${s.displayName}';
@@ -62,28 +76,13 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: 20),
             Semantics(
               header: true,
-              child: Text('${_greeting()}$name',
+              child: Text('${_greeting(l)}$name',
                   style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
             ),
             Text(date, style: t.titleMedium),
             const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Your setup',
-                      style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 8),
-                  Text('Storage: ${s.storageMode.label}'),
-                  Text('Language: ${languageByCode(s.preferredLanguage)?.englishName ?? 'English'}'),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
             Consumer(builder: (context, ref, _) {
+              final l = L10n.of(context);
               final today = dateOnly(DateTime.now());
               final doses = ref.watch(dayDosesProvider(today)).valueOrNull ?? const <DoseItem>[];
               if (doses.isEmpty) return const SizedBox.shrink();
@@ -96,7 +95,7 @@ class HomeScreen extends ConsumerWidget {
                   .toList();
               return Semantics(
                 button: true,
-                label: "Today's doses. Taken ${st.taken}, pending ${st.open}, missed ${st.missed}. Open schedule.",
+                label: '${l.todaysDoses}. ${l.doseSummary(taken: '${st.taken}', pending: '${st.open}', missed: '${st.missed}', skipped: '${st.skipped}')}',
                 child: ExcludeSemantics(
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
@@ -106,13 +105,14 @@ class HomeScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                           color: Colors.white, borderRadius: BorderRadius.circular(16)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text("Today's doses",
+                        Text(l.todaysDoses,
                             style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                         const SizedBox(height: 6),
-                        Text('Taken ${st.taken} · Pending ${st.open} · Missed ${st.missed} · Skipped ${st.skipped}'),
+                        Text(l.doseSummary(taken: '${st.taken}', pending: '${st.open}', missed: '${st.missed}', skipped: '${st.skipped}')),
                         if (next.isNotEmpty)
-                          Text('Next: ${next.first.title} at '
-                              '${formatTime(next.first.scheduledAt.hour, next.first.scheduledAt.minute)}'),
+                          Text(l.nextDose(
+                              name: next.first.title,
+                              time: MedicinePlan.displayTime(l, next.first.scheduledAt.hour, next.first.scheduledAt.minute))),
                       ]),
                     ),
                   ),
@@ -134,7 +134,7 @@ class HomeScreen extends ConsumerWidget {
                   if (tile.$3 != null)
                     Semantics(
                       button: true,
-                      label: tile.$2,
+                      label: _label(l, tile.$2),
                       child: ExcludeSemantics(
                         child: InkWell(
                           borderRadius: BorderRadius.circular(16),
@@ -147,7 +147,7 @@ class HomeScreen extends ConsumerWidget {
                               children: [
                                 Icon(tile.$1, size: 36, color: Theme.of(context).colorScheme.primary),
                                 const SizedBox(height: 8),
-                                Text(tile.$2,
+                                Text(_label(l, tile.$2),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.center,
@@ -161,7 +161,7 @@ class HomeScreen extends ConsumerWidget {
                   else
                     Semantics(
                       enabled: false,
-                      label: '${tile.$2}, not available yet',
+                      label: _label(l, tile.$2),
                       child: ExcludeSemantics(
                         child: Opacity(
                           opacity: 0.5,
@@ -173,7 +173,7 @@ class HomeScreen extends ConsumerWidget {
                               children: [
                                 Icon(tile.$1, size: 36),
                                 const SizedBox(height: 8),
-                                Text(tile.$2, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
+                                Text(_label(l, tile.$2), maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
                                 const Text('Coming soon', style: TextStyle(fontSize: 12)),
                               ],
                             ),
