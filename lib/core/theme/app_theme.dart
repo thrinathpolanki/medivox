@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class AppColors {
   static const teal = Color(0xFF159B9B);
   static const navy = Color(0xFF102C50);
@@ -7,6 +8,7 @@ class AppColors {
   static const warning = Color(0xFFE6A23C);
   static const error = Color(0xFFD9534F);
 }
+
 class AppTheme {
   /// In high-contrast mode the primary colour switches from teal to navy,
   /// because white text on #159B9B is only ~3.4:1.
@@ -40,7 +42,8 @@ class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
           shape: shape,
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -48,7 +51,8 @@ class AppTheme {
           minimumSize: const Size.fromHeight(56),
           shape: shape,
           side: BorderSide(color: primary, width: highContrast ? 2.5 : 1.5),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
