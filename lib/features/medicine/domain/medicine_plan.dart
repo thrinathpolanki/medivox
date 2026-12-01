@@ -1,20 +1,23 @@
 import '../../../core/utils/format.dart';
+import '../../../l10n/app_strings.g.dart';
+import '../../../l10n/l10n_labels.dart';
 import 'medicine_models.dart';
 
-/// Turns a saved medicine into "what to take, when, and how much", using ONLY
-/// what the user saved. It never suggests or changes a dosage.
+/// Turns a saved medicine into "what to take, how much, when", using ONLY what
+/// the user saved, in the user's language. It never suggests or changes a dosage.
+/// Medicine names, strengths and dosage text are kept exactly as saved.
 class MedicinePlan {
-  /// "8 AM", "2:30 PM" (spoken form).
-  static String spokenTime(int h, int m) {
+  /// "8 AM" in the language's own form, e.g. "सुबह 8 बजे".
+  static String spokenTime(AppL10n l, int h, int m) {
     final h12 = h % 12 == 0 ? 12 : h % 12;
-    final ap = h < 12 ? 'AM' : 'PM';
-    return m == 0 ? '$h12 $ap' : '$h12:${m.toString().padLeft(2, '0')} $ap';
+    final t = m == 0 ? '$h12' : '$h12:${m.toString().padLeft(2, '0')}';
+    return h < 12 ? l.timeAm(time: t) : l.timePm(time: t);
   }
 
-  /// "8:00 AM" (screen form).
-  static String displayTime(int h, int m) {
+  static String displayTime(AppL10n l, int h, int m) {
     final h12 = h % 12 == 0 ? 12 : h % 12;
-    return '$h12:${m.toString().padLeft(2, '0')} ${h < 12 ? 'AM' : 'PM'}';
+    final t = '$h12:${m.toString().padLeft(2, '0')}';
+    return h < 12 ? l.timeAm(time: t) : l.timePm(time: t);
   }
 
   static String title(MedicineDetail d) {
@@ -24,69 +27,63 @@ class MedicinePlan {
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  /// Schedules that have not ended; enabled ones first choice.
   static List<ScheduleDraft> _usable(MedicineDetail d, DateTime today) => d.sortedSchedules
       .map(ScheduleDraft.fromRow)
       .where((s) => s.endDate == null || !_day(s.endDate!).isBefore(today))
       .toList();
 
-  static String _days(ScheduleDraft s) => s.repeatDays.every((x) => x)
-      ? ''
-      : ' on ${[for (var i = 0; i < 7; i++) if (s.repeatDays[i]) weekdayLong[i]].join(', ')}';
-
-  static String _prefix(ScheduleDraft s) =>
-      s.period == SchedulePeriod.custom ? 'At' : '${s.period.label} at';
+  static String _when(AppL10n l, ScheduleDraft s, String time) {
+    if (s.repeatDays.every((x) => x)) return time;
+    final days = [for (var i = 0; i < 7; i++) if (s.repeatDays[i]) l.weekday(i)].join(', ');
+    return '$time ${l.planOnDays(days: days)}';
+  }
 
   /// Spoken sentences: name, then each time with its dosage and food instruction.
-  static List<String> sentences(MedicineDetail d, {DateTime? now}) {
+  static List<String> sentences(MedicineDetail d, AppL10n l, {DateTime? now}) {
     final today = _day(now ?? DateTime.now());
     final out = <String>['${title(d)}.'];
-    final all = d.sortedSchedules;
-    if (all.isEmpty) {
+    if (d.sortedSchedules.isEmpty) {
       final dose = (d.medicine.dosage ?? '').trim();
-      out.add(dose.isEmpty
-          ? 'No time or dosage is saved for this medicine.'
-          : 'No time is saved. Prescribed dosage: $dose.');
+      out.add(dose.isEmpty ? l.planNoTimeOrDose : l.planNoTimeDose(dose: dose));
       return out;
     }
     final usable = _usable(d, today);
     if (usable.isEmpty) {
-      out.add('The saved schedule for this medicine has ended.');
+      out.add(l.planEnded);
       return out;
     }
     final enabled = usable.where((s) => s.enabled).toList();
     final use = enabled.isEmpty ? usable : enabled;
-    if (enabled.isEmpty) out.add('Reminders are off for this medicine.');
+    if (enabled.isEmpty) out.add(l.planRemindersOff);
     for (final s in use) {
       final dose = s.dosage.trim();
-      // Order: how much first, then when, then the food instruction.
-      final head = dose.isEmpty
-          ? 'Take'
+      final whenText = _when(l, s, spokenTime(l, s.hour, s.minute));
+      final food = l.food(s.food).toLowerCase();
+      out.add(dose.isEmpty
+          ? l.planTakeNoDose(whenText: whenText, food: food)
           : dose.toLowerCase().startsWith('as ')
-              ? 'Dose $dose,'
-              : 'Take $dose';
-      final starts = s.startDate.isAfter(today) ? ' Starts on ${formatDate(s.startDate)}.' : '';
-      out.add('$head at ${spokenTime(s.hour, s.minute)}${_days(s)}, ${s.food.label.toLowerCase()}.$starts');
+              ? l.planDoseAsPrescribed(dose: dose, whenText: whenText, food: food)
+              : l.planTake(dose: dose, whenText: whenText, food: food));
     }
     return out;
   }
 
   /// Same information as short screen lines (without the name).
-  static List<String> lines(MedicineDetail d, {DateTime? now}) {
+  static List<String> lines(MedicineDetail d, AppL10n l, {DateTime? now}) {
     final today = _day(now ?? DateTime.now());
-    final all = d.sortedSchedules;
-    if (all.isEmpty) {
+    if (d.sortedSchedules.isEmpty) {
       final dose = (d.medicine.dosage ?? '').trim();
-      return [dose.isEmpty ? 'No time or dosage is saved.' : 'No time saved. Prescribed dosage: $dose'];
+      return [dose.isEmpty ? l.planNoTimeOrDose : l.planNoTimeDose(dose: dose)];
     }
     final usable = _usable(d, today);
-    if (usable.isEmpty) return ['The saved schedule has ended.'];
+    if (usable.isEmpty) return [l.planEnded];
     final enabled = usable.where((s) => s.enabled).toList();
     final use = enabled.isEmpty ? usable : enabled;
     return [
-      if (enabled.isEmpty) 'Reminders are off.',
+      if (enabled.isEmpty) l.planRemindersOff,
       for (final s in use)
-        '${displayTime(s.hour, s.minute)}${_days(s)}: ${s.dosage.trim().isEmpty ? '' : '${s.dosage.trim()}, '}${s.food.label}',
+        '${_when(l, s, displayTime(l, s.hour, s.minute))}: '
+            '${s.dosage.trim().isEmpty ? '' : '${s.dosage.trim()}, '}${l.food(s.food)}',
     ];
   }
 }
