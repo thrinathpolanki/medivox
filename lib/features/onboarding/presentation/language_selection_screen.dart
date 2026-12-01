@@ -47,10 +47,13 @@ class _LanguageSelectionScreenState
               child: Semantics(
                 liveRegion: true,
                 child: Text(
-                  '${info.englishName} is saved as your preference. The app '
-                  'screens are shown in English for now, and voice, text '
-                  'recognition and offline support for this language are '
-                  'not yet verified. Reviewed translations will be added later.',
+                  info.ui == Capability.unverified
+                      ? 'The main screens and the spoken scan and reminder results are translated into '
+                          '${info.englishName}. This is a draft translation that still needs checking by '
+                          'native speakers, and some screens are still in English. Whether the phone can '
+                          'speak ${info.englishName} depends on the voices installed on it.'
+                      : '${info.englishName} is not translated yet, so the app stays in English. Your '
+                          'choice is saved and will be used when a translation is added.',
                   style: TextStyle(color: scheme.onSurface),
                 ),
               ),
@@ -94,7 +97,11 @@ class _LanguageSelectionScreenState
                             trailing: sel
                                 ? Icon(Icons.check_circle, color: scheme.primary)
                                 : null,
-                            onTap: () => setState(() => _selected = l.code),
+                            onTap: () {
+                              setState(() => _selected = l.code);
+                              // Switch the app's language immediately so you can see it.
+                              ref.read(settingsProvider.notifier).setLanguage(l.code);
+                            },
                           ),
                         ),
                       );
