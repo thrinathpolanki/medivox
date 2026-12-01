@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+/// Shared layout for onboarding steps: title, step indicator, body, primary button.
 class OnboardingScaffold extends StatelessWidget {
   const OnboardingScaffold({
     super.key,
@@ -15,6 +17,7 @@ class OnboardingScaffold extends StatelessWidget {
     this.secondaryLabel,
     this.onSecondary,
   });
+
   final String title;
   final String? subtitle;
   final Widget child;
@@ -26,6 +29,7 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget? bottom; // fixed area above the button (e.g. checkbox)
   final String? secondaryLabel;
   final VoidCallback? onSecondary;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
