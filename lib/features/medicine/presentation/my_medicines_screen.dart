@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/l10n_scope.dart';
 import '../data/medicine_providers.dart';
 import '../domain/medicine_models.dart';
 import 'widgets/medicine_thumbnail.dart';
@@ -29,7 +30,7 @@ class _State extends ConsumerState<MyMedicinesScreen> {
     final async = ref.watch(medicineListProvider(_query));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Medicines'),
+        title: Text(L10n.of(context).homeMyMedicines),
         leading: IconButton(
           tooltip: 'Home',
           icon: const Icon(Icons.arrow_back),
@@ -46,15 +47,15 @@ class _State extends ConsumerState<MyMedicinesScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/medicines/add'),
         icon: const Icon(Icons.add),
-        label: const Text('Add medicine'),
+        label: Text(L10n.of(context).addMedicineFab),
       ),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: TextField(
             onChanged: (v) => setState(() => _query = v),
-            decoration: const InputDecoration(
-                hintText: 'Search medicines', prefixIcon: Icon(Icons.search)),
+            decoration: InputDecoration(
+                hintText: L10n.of(context).searchMedicines, prefixIcon: const Icon(Icons.search)),
           ),
         ),
         Padding(
@@ -88,7 +89,7 @@ class _State extends ConsumerState<MyMedicinesScreen> {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       all.isEmpty && _query.isEmpty
-                          ? 'No medicines yet. Tap "Add medicine" to register your first one.'
+                          ? L10n.of(context).noMedicinesYet
                           : 'No medicines match your search or filter.',
                       textAlign: TextAlign.center,
                     ),
