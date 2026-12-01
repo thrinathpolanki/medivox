@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class OptionCard extends StatelessWidget {
   const OptionCard({
     super.key,
@@ -13,6 +14,7 @@ class OptionCard extends StatelessWidget {
   final IconData icon;
   final bool selected;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
