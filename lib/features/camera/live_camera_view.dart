@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n_scope.dart';
 import '../speech/speech_providers.dart';
 
 /// Resolution of the live preview and the captured photo. Higher = sharper small
@@ -192,6 +193,7 @@ class _State extends ConsumerState<LiveCameraView> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final c = _c;
+    final l = L10n.of(context);
     return ColoredBox(
       color: Colors.black,
       child: LayoutBuilder(builder: (context, box) {
@@ -266,13 +268,13 @@ class _State extends ConsumerState<LiveCameraView> with WidgetsBindingObserver {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: Row(children: [
-                  if (widget.onBack != null) _round(Icons.arrow_back, 'Back', widget.onBack),
+                  if (widget.onBack != null) _round(Icons.arrow_back, l.back, widget.onBack),
                   const Spacer(),
                   if (widget.onHelp != null) ...[
                     _round(Icons.help_outline, 'How to scan', widget.onHelp),
                     const SizedBox(width: 12),
                   ],
-                  _round(_torch ? Icons.flash_on : Icons.flash_off, _torch ? 'Turn light off' : 'Turn light on',
+                  _round(_torch ? Icons.flash_on : Icons.flash_off, _torch ? l.camTorchOff : l.camTorchOn,
                       ready ? _toggleTorch : null,
                       active: _torch),
                 ]),
@@ -297,11 +299,11 @@ class _State extends ConsumerState<LiveCameraView> with WidgetsBindingObserver {
                     width: 72,
                     child: widget.onGallery == null
                         ? null
-                        : Center(child: _round(Icons.photo_library, 'Choose from gallery', widget.onGallery)),
+                        : Center(child: _round(Icons.photo_library, l.camGallery, widget.onGallery)),
                   ),
                   Semantics(
                     button: true,
-                    label: 'Take photo',
+                    label: l.camTakePhoto,
                     child: GestureDetector(
                       onTap: ready ? _shoot : null,
                       child: Container(
@@ -324,7 +326,7 @@ class _State extends ConsumerState<LiveCameraView> with WidgetsBindingObserver {
                   SizedBox(
                     width: 72,
                     child: Center(
-                      child: _round(_count == null ? Icons.timer : Icons.close, _count == null ? 'Take photo in 3 seconds' : 'Cancel timer',
+                      child: _round(_count == null ? Icons.timer : Icons.close, _count == null ? l.camTimer : l.cancel,
                           ready ? _toggleTimer : null,
                           active: _count != null),
                     ),
