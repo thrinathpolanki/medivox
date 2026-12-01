@@ -174,3 +174,25 @@ it says so.) A Possible / conflict / ambiguous / unreadable / unknown result say
 is and gives NO dosage. The same plan is shown on screen under "Your saved plan".
 The same medicine saved twice (same name and strength) is treated as one medicine; the
 review screen warns before you save a duplicate.
+
+## Languages (what is and is not translated)
+Translated into 18 Indian languages + English (language chosen on the Language screen; the whole
+app switches immediately, RTL for Urdu and Sindhi):
+Assamese, Bengali, Dogri, Gujarati, Hindi, Kannada, Konkani, Maithili, Malayalam, Marathi, Nepali,
+Odia, Punjabi, Sanskrit, Sindhi (Arabic script), Tamil, Telugu, Urdu.
+NOT translated yet (the app stays in English and says so): Bodo, Kashmiri, Santali, Manipuri.
+Their translations must come from native speakers: fill `lib/l10n/translation_template.csv`
+(see `lib/l10n/README.md`).
+
+What is translated: home screen, camera controls, playback controls, scan results (headline,
+spoken result and your saved plan), reminder notifications and the spoken reminder, dose status
+words, food instructions, weekdays, times, My Medicines title/search/add, Today's Schedule titles.
+Medicine names, strengths and dosage text are always kept exactly as you saved them.
+Still English: onboarding text, Terms and Privacy (need professional legal translation), medicine
+registration forms and detail screens, reports, voice assistant (commands are English), most
+secondary buttons and messages.
+
+IMPORTANT: all translations are DRAFTS written without native-speaker review. The dosage-related
+phrases (take / before-after food / times / days) must be checked by a native speaker and a
+pharmacist before real use. Voice output needs a text-to-speech voice for the language installed on the
+phone; if none exists the app asks before reading in English and never switches silently.
