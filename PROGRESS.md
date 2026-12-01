@@ -124,3 +124,14 @@ on the review screen. Not yet device-tested.
 Spoken order is now: name, dose, when ("Take 1 tablet at 8 AM, after food."). Several clusters that
 all match the same medicine are merged into one package. Multi-result screen speaks plans only.
 Home screen shows the build tag so you can confirm the installed version.
+
+## Languages pass (build tag M4-r9)
+Own lightweight localisation (no gen-l10n): 86 core strings x 18 Indian languages + English, in
+lib/l10n (generated Dart + ARB + translator CSV). Core screens, spoken results and notifications
+switch language; 4 languages (Bodo, Kashmiri, Santali, Manipuri) intentionally NOT translated.
+All translations are unreviewed drafts. Remaining screens/legal text still English.
+
+## Speech stops on navigation
+SpeechStopObserver (attached to the router) stops reading aloud whenever a screen is pushed, popped,
+replaced or removed. speakChecked / reminder announcement do not start if the screen was closed while
+checking for a voice. Voice assistant speaks its reply before navigating.
