@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../haptics/haptic_service.dart';
 import '../../onboarding/data/settings_controller.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../speech/medicine_speech.dart';
 import '../../speech/speech_providers.dart';
 import '../data/medicine_matcher.dart';
@@ -102,7 +103,7 @@ class _State extends ConsumerState<PackagingReaderScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final expiry = PackagingParser.expiryState(_edit.expiryDate, DateTime.now());
-    final expText = ScanWording.expiryWarning(expiry);
+    final expText = ScanWording.expiryWarning(expiry, L10n.of(context));
     return Scaffold(
       appBar: AppBar(
         title: const Text('Read Packaging'),
