@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../../medicine/domain/medicine_models.dart';
+import '../../../l10n/app_strings.g.dart';
 import '../../medicine/domain/medicine_plan.dart';
 import '../domain/recognition_models.dart';
 import '../domain/text_utils.dart';
@@ -247,52 +248,50 @@ class MedicineMatcher {
   }
 }
 
-/// Spoken / on-screen wording for a package result. It never names a medicine
-/// unless it was found in the user's own registered list.
+/// Spoken / on-screen wording for a package result, in the user's language.
+/// It never names a medicine unless it was found in the user's own registered list.
 class ScanWording {
   static const verify = 'Please check the name and strength on the package before you take it.';
   static const footnote =
       'Automatic reading can make mistakes. If the package looks different from the result, scan again.';
 
-  static String headline(PackageResult r) => switch (r.status) {
-        PackageStatus.unreadable => 'Could not read this package clearly.',
-        PackageStatus.confirmed => 'Matched: ${_t(r.best!)}',
-        PackageStatus.likely => 'Likely match: ${r.best!.medicine.medicine.medicineName}',
-        PackageStatus.possible => 'Possible match: ${r.best!.medicine.medicine.medicineName}',
-        PackageStatus.conflict => 'Name matches ${r.best!.medicine.medicine.medicineName}, but the strength differs',
-        PackageStatus.ambiguous => 'More than one possible match',
-        PackageStatus.unmatched => 'Not one of your registered medicines',
+  static String headline(PackageResult r, AppL10n l) => switch (r.status) {
+        PackageStatus.unreadable => l.unreadableHeadline,
+        PackageStatus.confirmed => l.matchedHeadline(name: _t(r.best!)),
+        PackageStatus.likely => l.likelyHeadline(name: r.best!.medicine.medicine.medicineName),
+        PackageStatus.possible => l.possibleHeadline(name: r.best!.medicine.medicine.medicineName),
+        PackageStatus.conflict => l.conflictHeadline(name: r.best!.medicine.medicine.medicineName),
+        PackageStatus.ambiguous => l.ambiguousHeadline,
+        PackageStatus.unmatched => l.unmatchedHeadline,
       };
 
   /// Only a confident match (Matched / Likely) says what to take: the medicine name,
-  /// when to take it and how much, straight from the user's saved data. Anything less
-  /// certain says so and gives NO dosage.
-  static List<String> spokenSegments(PackageResult r) {
+  /// how much and when, straight from the user's saved data. Anything less certain
+  /// says so and gives NO dosage.
+  static List<String> spokenSegments(PackageResult r, AppL10n l) {
     if ((r.status == PackageStatus.confirmed || r.status == PackageStatus.likely) && r.best != null) {
-      return MedicinePlan.sentences(r.best!.medicine);
+      return MedicinePlan.sentences(r.best!.medicine, l);
     }
-    return [spoken(r)];
+    return [spoken(r, l)];
   }
 
-  static String spoken(PackageResult r) {
+  static String spoken(PackageResult r, AppL10n l) {
     final b = r.best;
     switch (r.status) {
       case PackageStatus.unreadable:
-        return 'I could not read this package clearly. Please retake the photo in good light, closer to the package.';
+        return l.spokenUnreadable;
       case PackageStatus.confirmed:
       case PackageStatus.likely:
-        return MedicinePlan.sentences(b!.medicine).join(' ');
+        return MedicinePlan.sentences(b!.medicine, l).join(' ');
       case PackageStatus.possible:
-        return 'I am not sure which medicine this is. It may be ${_t(b!)}. Please scan again or check the package yourself.';
+        return l.spokenPossible(name: _t(b!));
       case PackageStatus.conflict:
-        return 'The name looks like ${b!.medicine.medicine.medicineName}, but the strength on the package does not match your record. Please check very carefully before taking it.';
+        return l.spokenConflict(name: b!.medicine.medicine.medicineName);
       case PackageStatus.ambiguous:
-        return 'More than one of your medicines could fit. I cannot tell which. Please check the package yourself.';
+        return l.spokenAmbiguous;
       case PackageStatus.unmatched:
         final n = r.fields.name?.value;
-        return n == null
-            ? 'This does not match your registered medicines, and I could not read a clear name. Please check the package yourself.'
-            : 'This does not match your registered medicines. The package text includes "$n", but I have not identified the medicine. Please check the package yourself.';
+        return n == null ? l.spokenUnmatchedNoName : l.spokenUnmatchedName(name: n);
     }
   }
 
@@ -302,9 +301,5 @@ class ScanWording {
     return s.isEmpty ? med.medicineName : '${med.medicineName} $s';
   }
 
-  static String expiryWarning(ExpiryState s) => switch (s) {
-        ExpiryState.expired => 'The expiry date looks like it has passed. If it was read correctly, do not take this medicine. Ask a pharmacist.',
-        ExpiryState.expiringSoon => 'This medicine expires within 30 days, if the date was read correctly.',
-        _ => '',
-      };
+  static String expiryWarning(ExpiryState s, AppL10n l) => s == ExpiryState.expired ? l.expiredWarning : '';
 }
