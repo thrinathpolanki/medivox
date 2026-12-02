@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/format.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../haptics/haptic_service.dart';
 import '../../onboarding/data/settings_controller.dart';
 import '../data/reminder_providers.dart';
@@ -31,11 +32,12 @@ class DoseActionButtons extends ConsumerWidget {
     }
 
     final id = item.dose.doseId;
+    final l = L10n.of(context);
     return Row(children: [
       Expanded(
         child: FilledButton(
           onPressed: () => run('Marked as taken', (a) => a.taken(id)),
-          child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Taken')),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.statusTaken)),
         ),
       ),
       if (canSnooze) ...[
@@ -43,7 +45,7 @@ class DoseActionButtons extends ConsumerWidget {
         Expanded(
           child: OutlinedButton(
             onPressed: () => run('Snoozed', (a) => a.snooze(id)),
-            child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Snooze')),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.actionSnooze)),
           ),
         ),
       ],
@@ -51,7 +53,7 @@ class DoseActionButtons extends ConsumerWidget {
       Expanded(
         child: OutlinedButton(
           onPressed: () => run('Marked as skipped', (a) => a.skipped(id)),
-          child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Skip')),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.actionSkip)),
         ),
       ),
     ]);
