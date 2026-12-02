@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/app_strings.g.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../onboarding/data/settings_controller.dart';
 import '../../speech/speech_providers.dart';
 import '../data/medicine_matcher.dart';
@@ -21,8 +23,8 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
   bool _merging = false;
   bool _spoke = false;
 
-  List<String> _segments(ScanSession s) => [
-        for (final p in s.packages) ...['Package ${p.index + 1}.', ...ScanWording.spokenSegments(p)],
+  List<String> _segments(ScanSession s, AppL10n l) => [
+        for (final p in s.packages) ...[l.packageN(n: '${p.index + 1}'), ...ScanWording.spokenSegments(p, l)],
       ];
 
   @override
@@ -32,7 +34,7 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
       final s = ref.read(scanSessionProvider);
       if (s == null || _spoke || !ref.read(settingsProvider).accessibility.voiceNavigation) return;
       _spoke = true;
-      if (mounted) await speakChecked(context, ref, _segments(s));
+      if (mounted) await speakChecked(context, ref, _segments(s, L10n.of(context)));
     });
   }
 
@@ -44,6 +46,7 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
           appBar: AppBar(), body: const Center(child: Text('No scan yet. Go back and scan a medicine.')));
     }
     final n = session.packages.length;
+    final l = L10n.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Scan results'),
@@ -68,7 +71,7 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Semantics(
               button: true,
-              label: 'Package ${p.index + 1}. ${ScanWording.headline(p)}. Open result.',
+              label: '${l.packageN(n: '${p.index + 1}')}. ${ScanWording.headline(p, l)}.',
               child: ExcludeSemantics(
                 child: InkWell(
                   borderRadius: BorderRadius.circular(14),
@@ -76,9 +79,9 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
                       padding: const EdgeInsets.only(left: 4, bottom: 4),
-                      child: Text('Package ${p.index + 1}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      child: Text(l.packageN(n: '${p.index + 1}'), style: const TextStyle(fontWeight: FontWeight.w700)),
                     ),
-                    StatusBanner.forStatus(p.status, ScanWording.headline(p)),
+                    StatusBanner.forStatus(p.status, ScanWording.headline(p, l)),
                   ]),
                 ),
               ),
@@ -102,8 +105,8 @@ class _State extends ConsumerState<MultipleMedicineScanResultsScreen> {
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => speakChecked(context, ref, _segments(session)),
-          child: const Text('Read all results aloud'),
+          onPressed: () => speakChecked(context, ref, _segments(session, L10n.of(context))),
+          child: Text(l.readResultAloud),
         ),
         const SizedBox(height: 8),
         const SpeechControls(),
