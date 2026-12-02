@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/l10n_labels.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../domain/dose_models.dart';
 
 /// Status is shown with an icon AND text, never colour alone.
@@ -20,7 +22,7 @@ class StatusChip extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(icon, size: 20, color: color),
       const SizedBox(width: 4),
-      Text(status.label, style: TextStyle(fontWeight: FontWeight.w700, color: color)),
+      Text(L10n.of(context).status(status), style: TextStyle(fontWeight: FontWeight.w700, color: color)),
     ]);
   }
 }
