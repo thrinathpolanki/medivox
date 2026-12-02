@@ -20,6 +20,7 @@ class VoiceAssistantScreen extends ConsumerStatefulWidget {
 class _State extends ConsumerState<VoiceAssistantScreen> {
   bool _listening = false;
   String _heard = '';
+  VoidCallback? _afterSpeech; // navigation happens after the reply has been spoken
   String _reply = 'Tap the microphone, then say a command. Say "help" to hear what I can do.';
 
   static const helpText = 'You can say: scan medicine. Read the medicine packaging. Read my medicines. '
@@ -59,24 +60,27 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
     if (!mounted) return;
     setState(() => _reply = reply);
     await _say(reply);
+    final go = _afterSpeech;
+    _afterSpeech = null;
+    if (go != null && mounted) go();
   }
 
   Future<String> _handle(VoiceIntent intent, String words) async {
     switch (intent) {
       case VoiceIntent.scanMedicine:
-        context.push('/scan');
+        _afterSpeech = () => context.push('/scan');
         return 'Opening the scanner. Take a photo of the medicine package.';
       case VoiceIntent.readPackaging:
-        context.push('/packaging');
+        _afterSpeech = () => context.push('/packaging');
         return 'Opening the packaging reader.';
       case VoiceIntent.showReminders:
-        context.push('/schedule');
+        _afterSpeech = () => context.push('/schedule');
         return 'Showing your schedule and reminders.';
       case VoiceIntent.openReports:
-        context.push('/reports');
+        _afterSpeech = () => context.push('/reports');
         return 'Opening your reports.';
       case VoiceIntent.goHome:
-        context.go('/home');
+        _afterSpeech = () => context.go('/home');
         return 'Going home.';
       case VoiceIntent.openSettings:
         return 'The settings screen is not available yet in this version.';
