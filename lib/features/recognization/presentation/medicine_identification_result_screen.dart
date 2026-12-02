@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../haptics/haptic_service.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../medicine/domain/medicine_plan.dart';
 import '../../onboarding/data/settings_controller.dart';
 import '../../speech/speech_providers.dart';
@@ -42,9 +43,10 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
         await HapticService.identified(settings);
       }
       if (settings.accessibility.voiceNavigation && mounted) {
+        final l = L10n.of(context);
         final exp = PackagingParser.expiryState(p.fields.expiryDate?.value, DateTime.now());
-        final warn = ScanWording.expiryWarning(exp);
-        await speakChecked(context, ref, [...ScanWording.spokenSegments(p), if (warn.isNotEmpty) warn]);
+        final warn = ScanWording.expiryWarning(exp, l);
+        await speakChecked(context, ref, [...ScanWording.spokenSegments(p, l), if (warn.isNotEmpty) warn]);
       }
     });
   }
@@ -57,8 +59,9 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
       return Scaffold(appBar: AppBar(), body: const Center(child: Text('This result is no longer available.')));
     }
     final theme = Theme.of(context);
+    final l = L10n.of(context);
     final exp = PackagingParser.expiryState(p.fields.expiryDate?.value, DateTime.now());
-    final expText = ScanWording.expiryWarning(exp);
+    final expText = ScanWording.expiryWarning(exp, l);
     final registered = ref.watch(registeredMedicinesProvider).valueOrNull ?? const [];
     final best = p.best;
     final similar = <SimilarityWarning>[];
@@ -72,7 +75,7 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(session.packages.length > 1 ? 'Package ${p.index + 1}' : 'Scan result'),
+        title: Text(session.packages.length > 1 ? l.packageN(n: '${p.index + 1}') : l.homeScan),
         leading: IconButton(
           tooltip: 'Back',
           icon: const Icon(Icons.arrow_back),
@@ -80,7 +83,7 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
         ),
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        StatusBanner.forStatus(p.status, ScanWording.headline(p),
+        StatusBanner.forStatus(p.status, ScanWording.headline(p, l),
             detail: (session.confirmedMedicineId != null && p.best?.medicine.medicine.medicineId == session.confirmedMedicineId)
                 ? 'Two separate photos agree.'
                 : p.note),
@@ -107,9 +110,9 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
               Text(MedicinePlan.title(best.medicine),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),
-              Text('Your saved plan', style: theme.textTheme.labelLarge),
-              for (final l in MedicinePlan.lines(best.medicine))
-                Padding(padding: const EdgeInsets.only(top: 4), child: Text(l, style: const TextStyle(fontSize: 17))),
+              Text(l.yourSavedPlan, style: theme.textTheme.labelLarge),
+              for (final line in MedicinePlan.lines(best.medicine, l))
+                Padding(padding: const EdgeInsets.only(top: 4), child: Text(line, style: const TextStyle(fontSize: 17))),
             ]),
           ),
         ],
@@ -146,7 +149,7 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
                       if (context.mounted) context.push('/medicines/${m.medicine.medicine.medicineId}');
                     },
                     child: Text(p.status == PackageStatus.confirmed || p.status == PackageStatus.likely
-                        ? 'Open medicine details'
+                        ? l.openMedicineDetails
                         : 'Matches my package'),
                   ),
                 ),
@@ -186,12 +189,12 @@ class _State extends ConsumerState<MedicineIdentificationResultScreen> {
         const SizedBox(height: 8),
         OutlinedButton(
             onPressed: () => context.go('/scan'),
-            child: const Text('Scan again')),
+            child: Text(l.scanAgain)),
         const Divider(height: 28),
         FilledButton.icon(
           icon: const Icon(Icons.volume_up),
-          label: const Text('Read result aloud'),
-          onPressed: () => speakChecked(context, ref, [...ScanWording.spokenSegments(p), if (expText.isNotEmpty) expText]),
+          label: Text(l.readResultAloud),
+          onPressed: () => speakChecked(context, ref, [...ScanWording.spokenSegments(p, l), if (expText.isNotEmpty) expText]),
         ),
         const SizedBox(height: 8),
         const SpeechControls(),
