@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/utils/format.dart';
+import '../../../l10n/l10n_labels.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../medicine/domain/medicine_models.dart';
 import '../data/reminder_providers.dart';
 import '../domain/dose_models.dart';
@@ -24,11 +26,11 @@ class _State extends ConsumerState<TodaysScheduleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = L10n.of(context);
     final async = ref.watch(dayDosesProvider(_day));
-    final isToday = _day == dateOnly(DateTime.now());
     return Scaffold(
       appBar: AppBar(
-        title: Text(isToday ? "Today's Schedule" : 'Schedule'),
+        title: Text(l.homeSchedule),
         leading: IconButton(
           tooltip: 'Back',
           icon: const Icon(Icons.arrow_back),
@@ -41,7 +43,7 @@ class _State extends ConsumerState<TodaysScheduleScreen> {
               tooltip: 'Previous day', icon: const Icon(Icons.chevron_left), onPressed: () => _shift(-1)),
           Semantics(
             liveRegion: true,
-            child: Text(formatDayHeading(_day),
+            child: Text('${l.weekday(_day.weekday - 1)}, ${_day.day}/${_day.month}/${_day.year}',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
           ),
           IconButton(
@@ -73,12 +75,13 @@ class _State extends ConsumerState<TodaysScheduleScreen> {
 
   List<Widget> _section(SchedulePeriod p, List<DoseItem> items) {
     if (items.isEmpty) return const [];
+    final l = L10n.of(context);
     return [
       Padding(
         padding: const EdgeInsets.only(top: 16, bottom: 8),
         child: Semantics(
           header: true,
-          child: Text(p.label,
+          child: Text(l.period(p),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
         ),
       ),
@@ -94,8 +97,9 @@ class _DoseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = item.scheduledAt;
+    final l = L10n.of(context);
     final time = formatTime(t.hour, t.minute);
-    final detail = [if (item.dosageText.isNotEmpty) item.dosageText, item.food.label].join(' · ');
+    final detail = [if (item.dosageText.isNotEmpty) item.dosageText, l.food(item.food)].join(' · ');
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
@@ -103,7 +107,7 @@ class _DoseTile extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Semantics(
           container: true,
-          label: '$time. ${item.title}. $detail. ${item.status.label}.',
+          label: '$time. ${item.title}. $detail. ${l.status(item.status)}.',
           child: ExcludeSemantics(
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(time, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
