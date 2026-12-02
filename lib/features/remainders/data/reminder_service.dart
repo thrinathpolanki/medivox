@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../database/app_database.dart';
+import '../../../l10n/l10n_labels.dart';
 import '../domain/dose_models.dart';
 import 'dose_repository.dart';
 import 'notification_gateway.dart';
@@ -49,11 +50,12 @@ class DoseActions {
     final n = now ?? DateTime.now();
     final minutes = await _snoozeMinutes();
     await _doses.setStatus(doseId, DoseStatus.snoozed, at: n);
+    final l = await currentL10n();
     await _gateway.schedule(ScheduledReminder(
       id: notificationIdFor(doseId),
       doseId: doseId,
-      title: ReminderText.title,
-      body: ReminderText.body(item),
+      title: ReminderText.title(l),
+      body: ReminderText.body(item, l),
       at: n.add(Duration(minutes: minutes)),
     ));
   }
@@ -143,13 +145,14 @@ class ReminderService {
       if (id == NotificationGateway.testId) continue;
       if (!desired.containsKey(id) && !snoozedIds.contains(id)) await gateway.cancel(id);
     }
+    final l = await currentL10n();
     for (final e in desired.entries) {
       try {
         await gateway.schedule(ScheduledReminder(
           id: e.key,
           doseId: e.value.dose.doseId,
-          title: ReminderText.title,
-          body: ReminderText.body(e.value),
+          title: ReminderText.title(l),
+          body: ReminderText.body(e.value, l),
           at: e.value.scheduledAt,
         ));
       } catch (err) {
