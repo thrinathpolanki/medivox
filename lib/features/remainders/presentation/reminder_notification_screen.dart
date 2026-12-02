@@ -3,7 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/utils/format.dart';
+import '../../../l10n/app_strings.g.dart';
+import '../../../l10n/l10n_labels.dart';
+import '../../../l10n/l10n_scope.dart';
 import '../../localization/language_registry.dart';
+import '../../medicine/domain/medicine_plan.dart';
 import '../../onboarding/data/settings_controller.dart';
 import '../../speech/medicine_speech.dart';
 import '../../speech/speech_providers.dart';
@@ -30,18 +34,27 @@ class _State extends ConsumerState<ReminderNotificationScreen> {
   String? _voiceMessage;
   bool _englishOffer = false;
 
-  List<String> _announcement(DoseItem d) => [
-        MedicineSpeech.doseAnnouncement(
-            title: d.title, dosage: d.dosageText, food: d.food.label, at: d.scheduledAt),
-      ];
+  List<String> _announcement(DoseItem d, {bool english = false}) {
+    final l = english ? AppL10n.forCode('en') : L10n.of(context);
+    final t = d.scheduledAt;
+    final time = MedicinePlan.spokenTime(l, t.hour, t.minute);
+    final food = l.food(d.food);
+    return [
+      d.dosageText.isEmpty
+          ? l.reminderAnnounceNoDose(title: d.title, food: food, time: time)
+          : l.reminderAnnounce(title: d.title, dose: d.dosageText, food: food, time: time),
+    ];
+  }
 
   Future<void> _announce(DoseItem d, {bool english = false}) async {
     final settings = ref.read(settingsProvider);
     final lang = languageByCode(settings.preferredLanguage) ?? supportedLanguages.first;
     final svc = ref.read(speechServiceProvider);
     final a = settings.accessibility;
-    final locale = english ? 'en-IN' : lang.bcp47;
-    if (!english && await svc.availability(lang.bcp47) == VoiceAvailability.unavailable) {
+    final locale = english ? 'en-IN' : speechLocaleFor(lang);
+    final avail = english ? VoiceAvailability.available : await svc.availability(locale);
+    if (!mounted) return;
+    if (!english && avail == VoiceAvailability.unavailable) {
       if (mounted) {
         setState(() {
           _englishOffer = true;
@@ -51,7 +64,7 @@ class _State extends ConsumerState<ReminderNotificationScreen> {
       }
       return;
     }
-    await svc.speak(_announcement(d), locale: locale, rate: a.speechRate, volume: a.speechVolume);
+    await svc.speak(_announcement(d, english: english), locale: locale, rate: a.speechRate, volume: a.speechVolume);
   }
 
   Future<void> _say(String text) async {
@@ -119,7 +132,7 @@ class _State extends ConsumerState<ReminderNotificationScreen> {
               const SizedBox(height: 12),
               Semantics(
                 header: true,
-                child: Text('Time to take your medicine',
+                child: Text(L10n.of(context).reminderTitle,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               ),
@@ -130,7 +143,7 @@ class _State extends ConsumerState<ReminderNotificationScreen> {
               const SizedBox(height: 8),
               if (item.dosageText.isNotEmpty)
                 Text(item.dosageText, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
-              Text(item.food.label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+              Text(L10n.of(context).food(item.food), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
               Text('Scheduled for ${formatTime(t.hour, t.minute)}, ${formatDate(t)}', textAlign: TextAlign.center),
               const SizedBox(height: 12),
               Center(child: StatusChip(item.status)),
