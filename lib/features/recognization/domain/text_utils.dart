@@ -141,7 +141,10 @@ class TextUtils {
   /// boxes of the very same medicine.
   static Set<String> distinctiveTokens(String text, {Set<String> exclude = const {}}) {
     final out = <String>{};
-    for (final t in tokens(text)) {
+    // Dates differ between boxes of the same medicine, so they are not identifying.
+    final noDates = text.replaceAll(
+        RegExp(r'\d{1,2}\s*[/\-.]\s*\d{1,2}\s*[/\-.]\s*\d{2,4}|\d{1,2}\s*[/\-.]\s*\d{2,4}'), ' ');
+    for (final t in tokens(noDates)) {
       if (exclude.contains(t)) continue;
       if (RegExp(r'^\d+$').hasMatch(t)) {
         final n = int.tryParse(t);
