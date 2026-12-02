@@ -40,13 +40,3 @@ class DoseItem {
   SchedulePeriod get period =>
       schedule == null ? SchedulePeriod.custom : SchedulePeriod.byName(schedule!.period);
 }
-
-class ReminderText {
-  static const title = 'Time to take your medicine';
-  static String body(DoseItem d) {
-    final parts = <String>[d.title];
-    if (d.dosageText.isNotEmpty) parts.add(d.dosageText);
-    parts.add(d.food.label);
-    return parts.join(' · ');
-  }
-}
