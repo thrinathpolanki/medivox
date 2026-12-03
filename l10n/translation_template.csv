@@ -1,0 +1,87 @@
+key,english,your_translation,notes
+cancel,Cancel,,
+readInEnglish,Read in English,,
+noVoiceTitle,No {language} voice on this phone,,keep {placeholders} exactly as written
+noVoiceBody,"Your phone has no {language} text-to-speech voice. Install one in Android Settings > Text-to-speech, or read this in English instead?",,keep {placeholders} exactly as written
+back,Back,,
+homeScan,Scan Medicine,,
+homeAdd,Add Medicine,,
+homeMyMedicines,My Medicines,,
+homeSchedule,Today's Schedule,,
+homeReminders,Reminders,,
+homeReports,Reports,,
+homeReadPackaging,Read Packaging,,
+homeVoice,Voice Assistant,,
+greetMorning,Good morning,,
+greetAfternoon,Good afternoon,,
+greetEvening,Good evening,,
+todaysDoses,Today's doses,,
+doseSummary,Taken {taken} · Pending {pending} · Missed {missed} · Skipped {skipped},,keep {placeholders} exactly as written
+nextDose,Next: {name} at {time},,keep {placeholders} exactly as written
+play,Play,,
+pause,Pause,,
+resume,Resume,,
+replay,Replay,,
+stop,Stop,,
+statusPending,Pending,,
+statusTaken,Taken,,
+statusSnoozed,Snoozed,,
+statusSkipped,Skipped,,
+statusMissed,Missed,,
+actionSnooze,Snooze,,
+actionSkip,Skip,,
+reminderTitle,Time to take your medicine,,
+reminderAnnounce,It is time to take your medicine. {title}. Dosage: {dose}. {food}. Scheduled for {time}.,,keep {placeholders} exactly as written
+reminderAnnounceNoDose,It is time to take your medicine. {title}. {food}. Scheduled for {time}.,,keep {placeholders} exactly as written
+foodBefore,Before food,,
+foodAfter,After food,,
+foodWith,With food,,
+foodAsPrescribed,As prescribed,,
+periodMorning,Morning,,
+periodAfternoon,Afternoon,,
+periodNight,Night,,
+periodCustom,Custom,,
+dayMon,Monday,,
+dayTue,Tuesday,,
+dayWed,Wednesday,,
+dayThu,Thursday,,
+dayFri,Friday,,
+daySat,Saturday,,
+daySun,Sunday,,
+timeAm,{time} AM,,keep {placeholders} exactly as written
+timePm,{time} PM,,keep {placeholders} exactly as written
+planTake,"Take {dose} at {when}, {food}.",,keep {placeholders} exactly as written
+planTakeNoDose,"Take at {when}, {food}.",,keep {placeholders} exactly as written
+planDoseAsPrescribed,"Dose {dose}, at {when}, {food}.",,keep {placeholders} exactly as written
+planOnDays,on {days},,keep {placeholders} exactly as written
+planRemindersOff,Reminders are off for this medicine.,,
+planNoTimeOrDose,No time or dosage is saved for this medicine.,,
+planNoTimeDose,No time is saved. Prescribed dosage: {dose}.,,keep {placeholders} exactly as written
+planEnded,The saved schedule for this medicine has ended.,,
+packageN,Package {n},,keep {placeholders} exactly as written
+matchedHeadline,Matched: {name},,keep {placeholders} exactly as written
+likelyHeadline,Likely match: {name},,keep {placeholders} exactly as written
+possibleHeadline,Possible match: {name},,keep {placeholders} exactly as written
+conflictHeadline,"Name matches {name}, but the strength differs",,keep {placeholders} exactly as written
+ambiguousHeadline,More than one possible match,,
+unmatchedHeadline,Not one of your registered medicines,,
+unreadableHeadline,Could not read this package clearly.,,
+spokenUnreadable,"I could not read this package clearly. Please retake the photo in good light, closer to the package.",,
+spokenPossible,I am not sure which medicine this is. It may be {name}. Please scan again or check the package yourself.,,keep {placeholders} exactly as written
+spokenConflict,"The name looks like {name}, but the strength on the package does not match your record. Please check very carefully before taking it.",,keep {placeholders} exactly as written
+spokenAmbiguous,More than one of your medicines could fit. I cannot tell which. Please check the package yourself.,,
+spokenUnmatchedNoName,"This does not match your registered medicines, and I could not read a clear name. Please check the package yourself.",,
+spokenUnmatchedName,"This does not match your registered medicines. The package text includes ""{name}"", but I have not identified the medicine. Please check the package yourself.",,keep {placeholders} exactly as written
+yourSavedPlan,Your saved plan,,
+openMedicineDetails,Open medicine details,,
+scanAgain,Scan again,,
+readResultAloud,Read result aloud,,
+expiredWarning,"The expiry date looks like it has passed. If it was read correctly, do not take this medicine. Ask a pharmacist.",,
+searchMedicines,Search medicines,,
+addMedicineFab,Add medicine,,
+noMedicinesYet,"No medicines yet. Tap ""Add medicine"" to register your first one.",,
+camTorchOn,Turn light on,,
+camTorchOff,Turn light off,,
+camGallery,Choose from gallery,,
+camTimer,Take photo in 3 seconds,,
+camTakePhoto,Take photo,,
