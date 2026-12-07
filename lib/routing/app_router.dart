@@ -73,7 +73,6 @@ String? onboardingRedirect(AppSettings s, String loc) {
     if (onboardingRoutes.contains(loc)) return '/home';
     return null;
   }
-
   if (!onboardingRoutes.contains(loc)) return '/welcome';
   switch (loc) {
     case '/welcome':
