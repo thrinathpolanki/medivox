@@ -55,7 +55,6 @@ const onboardingRoutes = [
   '/accessibility',
   '/complete',
 ];
-
 /// Pure redirect logic (unit-tested). Rules:
 ///  * Never depends on connectivity, so losing internet never sends anyone
 ///    back to onboarding.
