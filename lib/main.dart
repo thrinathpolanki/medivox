@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'app.dart';
 import 'features/onboarding/data/settings_controller.dart';
 /// NOTE: Firebase is intentionally NOT imported or initialised here.
