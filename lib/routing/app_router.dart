@@ -44,7 +44,6 @@ import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/onboarding/presentation/storage_selection_screen.dart';
 import '../features/onboarding/presentation/terms_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
-
 const onboardingRoutes = [
   '/welcome',
   '/terms',
