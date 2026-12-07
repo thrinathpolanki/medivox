@@ -97,7 +97,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen<AppSettings>(settingsProvider, (_, __) => refresh.value++);
   ref.onDispose(refresh.dispose);
-
   return GoRouter(
     initialLocation: '/splash',
     refreshListenable: refresh,
