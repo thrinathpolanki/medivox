@@ -11,7 +11,6 @@ import 'features/reminders/presentation/reminder_lifecycle.dart';
 import 'routing/app_router.dart';
 class MediVoxApp extends ConsumerWidget {
   const MediVoxApp({super.key});
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
