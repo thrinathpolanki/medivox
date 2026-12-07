@@ -9,7 +9,6 @@ import 'core/theme/app_theme.dart';
 import 'features/onboarding/data/settings_controller.dart';
 import 'features/reminders/presentation/reminder_lifecycle.dart';
 import 'routing/app_router.dart';
-
 class MediVoxApp extends ConsumerWidget {
   const MediVoxApp({super.key});
 
