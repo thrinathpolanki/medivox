@@ -93,7 +93,6 @@ String? onboardingRedirect(AppSettings s, String loc) {
       return null;
   }
 }
-
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen<AppSettings>(settingsProvider, (_, __) => refresh.value++);
