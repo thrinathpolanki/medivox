@@ -136,7 +136,6 @@ void main() {
     expect(gateway.pending, isEmpty);
     expect(await doses.getItem(firstDoseId), isNull);
   });
-
   test('adherence = taken / (taken + missed + skipped); pending excluded', () async {
     await doses.reconcile(now: now);
     final ids = [
