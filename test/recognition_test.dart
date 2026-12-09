@@ -275,7 +275,6 @@ void main() {
           isEmpty);
     });
   });
-
   group('voice intents', () {
     test('commands from the spec', () {
       expect(VoiceIntentParser.parse('scan medicine'), VoiceIntent.scanMedicine);
