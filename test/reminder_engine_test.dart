@@ -129,7 +129,6 @@ void main() {
     expect((await doses.getItem(firstDoseId))!.status, DoseStatus.taken);
     expect(await doses.upcomingPending(now, now.add(const Duration(days: 14))), isEmpty);
   });
-
   test('deleting the medicine removes its doses and notifications', () async {
     await service.resync(now: now);
     await meds.deleteMedicine(medicineId);
