@@ -133,7 +133,6 @@ void main() {
       final r = await matcher.match(const PackagingFields(), 'a b', [_med('Paracetamol')]);
       expect(r.status, PackageStatus.unreadable);
     });
-
     test('the same medicine saved twice is ONE medicine, not an ambiguity', () async {
       final r = await matcher.match(fields, _stripText,
           [_med('Paracetamol', strength: '500 mg', id: 'a'), _med('Paracetamol', strength: '500 mg', id: 'b')]);
