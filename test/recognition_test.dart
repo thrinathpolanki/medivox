@@ -289,7 +289,6 @@ void main() {
       expect(VoiceIntentParser.parse('go to settings'), VoiceIntent.openSettings);
       expect(VoiceIntentParser.parse('blah blah'), VoiceIntent.unknown);
     });
-
     test('yes/no and dose actions need a clear word', () {
       expect(VoiceIntentParser.yesNo('yes please'), isTrue);
       expect(VoiceIntentParser.yesNo('no'), isFalse);
