@@ -109,7 +109,6 @@ void main() {
     expect(gateway.pending.containsKey(notificationIdFor(firstDoseId)), isTrue);
     expect(gateway.pending.length, 7);
   });
-
   test('taking a dose cancels its notification', () async {
     await service.resync(now: now);
     await service.actions.taken(firstDoseId);
