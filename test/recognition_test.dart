@@ -112,7 +112,6 @@ void main() {
       expect(TextUtils.partialSimilarity('Dolo', ['do1o'], fold: true), 1.0);
       expect(TextUtils.partialSimilarity('Paracetamol', ['paracetam0l'], fold: true), 1.0);
     });
-
     test('same name but different strength is a conflict, never a clean match', () async {
       final r = await matcher.match(fields, _stripText, [_med('Paracetamol', strength: '650 mg')]);
       expect(r.status, PackageStatus.conflict);
