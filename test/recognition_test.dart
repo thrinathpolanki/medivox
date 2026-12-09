@@ -107,7 +107,6 @@ void main() {
       expect(noStrength, isEmpty);
       expect(r.status, isNot(PackageStatus.confirmed));
     });
-
     test('OCR confusions (1 for l, 0 for o) do not stop a match', () async {
       expect(TextUtils.partialSimilarity('Dolo', ['do1o'], fold: true), 1.0);
       expect(TextUtils.partialSimilarity('Paracetamol', ['paracetam0l'], fold: true), 1.0);
