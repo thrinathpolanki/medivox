@@ -3,7 +3,6 @@ import 'package:medivox/features/onboarding/data/settings_repository.dart';
 import 'package:medivox/features/onboarding/domain/app_settings.dart';
 import 'package:medivox/features/onboarding/domain/storage_mode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 void main() {
   test('settings round-trip through SharedPreferences', () async {
     SharedPreferences.setMockInitialValues({});
