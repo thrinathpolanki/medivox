@@ -115,7 +115,6 @@ void main() {
     await service.actions.taken(firstDoseId);
     expect(gateway.pending.containsKey(notificationIdFor(firstDoseId)), isFalse);
   });
-
   test('disabling the schedule removes future pending doses but keeps history', () async {
     await service.resync(now: now);
     await service.actions.taken(firstDoseId);
