@@ -146,7 +146,6 @@ void main() {
           [_med('Paracetamol', id: 'a'), _med('Ibuprofen', id: 'b')]);
       expect(r.status, PackageStatus.ambiguous);
     });
-
     test('a variant word like Forte that is misread does not sink the match', () async {
       expect(TextUtils.tokenCoverage('Beplex Forte', ['beplex', 'vitamin', 'fort']), greaterThan(0.85));
       expect(TextUtils.tokenCoverage('Beplex Forte', ['vitamin', 'forte']), 0.0); // main word missing
