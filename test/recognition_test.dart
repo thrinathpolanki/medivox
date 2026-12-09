@@ -80,7 +80,6 @@ void main() {
       expect(PackagingParser.expiryState('03/2028', now), ExpiryState.valid);
       expect(PackagingParser.expiryState('garbage', now), ExpiryState.unknown);
     });
-
     test('invalid dates are rejected', () {
       expect(PackagingParser.parseDate('13/2026'), isNull);
       expect(PackagingParser.parseDate('Mar 2026')!.display, '03/2026');
