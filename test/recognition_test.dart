@@ -39,7 +39,6 @@ MedicineDetail _med(String name,
     const [],
   );
 }
-
 final _paracetamolStrip = [
   _l('Paracetamol Tablets IP 500 mg', 0, h: 40),
   _l('Each film coated tablet contains:', 50),
