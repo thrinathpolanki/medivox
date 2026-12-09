@@ -13,7 +13,6 @@ void main() {
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: const MaterialApp(home: TermsScreen()),
     ));
-
     FilledButton button() => tester.widget<FilledButton>(find.byType(FilledButton));
     expect(button().onPressed, isNull);
     await tester.tap(find.byType(CheckboxListTile));
