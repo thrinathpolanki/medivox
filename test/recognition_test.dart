@@ -140,7 +140,6 @@ void main() {
       expect(r.matches.length, 1);
       expect(r.note, contains('saved more than once'));
     });
-
     test('two genuinely different medicines that both fit are ambiguous', () async {
       final lines = [_l('Paracetamol Tablets IP', 0, h: 40), _l('Ibuprofen Tablets IP', 60, h: 40), _l('Store below 25 C', 120)];
       final r = await matcher.match(PackagingParser.parse(lines), lines.map((l) => l.text).join('\n'),
