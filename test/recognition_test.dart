@@ -11,7 +11,6 @@ import 'package:medivox/features/recognition/domain/text_utils.dart';
 import 'package:medivox/features/voice_assistant/voice_intents.dart';
 OcrLine _l(String t, double top, {double h = 12, double left = 0}) =>
     OcrLine(t, Rect.fromLTWH(left, top, 300, h));
-
 MedicineDetail _med(String name,
     {String? strength, String? generic, String? composition, String? manufacturer, String id = 'm1'}) {
   final now = DateTime(2026, 1, 1);
