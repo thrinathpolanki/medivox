@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:medivox/features/onboarding/data/settings_controller.dart';
 import 'package:medivox/features/onboarding/presentation/terms_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 void main() {
   testWidgets('Continue is disabled until the checkbox is ticked', (tester) async {
     SharedPreferences.setMockInitialValues({});
