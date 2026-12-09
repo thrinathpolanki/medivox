@@ -64,7 +64,6 @@ void main() {
       expect(Strength.findAll('500 mcg').single.sameAs(Strength.findAll('500 mg').single), isFalse);
     });
   });
-
   group('packaging parser', () {
     final f = PackagingParser.parse(_paracetamolStrip);
     test('reads name, strength, dates, batch, manufacturer, composition', () {
