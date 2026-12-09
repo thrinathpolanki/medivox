@@ -85,7 +85,6 @@ void main() {
       expect(PackagingParser.parseDate('Mar 2026')!.display, '03/2026');
     });
   });
-
   group('matcher', () {
     const matcher = MedicineMatcher();
     final fields = PackagingParser.parse(_paracetamolStrip);
