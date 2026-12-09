@@ -9,7 +9,6 @@ import 'package:medivox/features/recognition/data/similar_medicine_checker.dart'
 import 'package:medivox/features/recognition/domain/recognition_models.dart';
 import 'package:medivox/features/recognition/domain/text_utils.dart';
 import 'package:medivox/features/voice_assistant/voice_intents.dart';
-
 OcrLine _l(String t, double top, {double h = 12, double left = 0}) =>
     OcrLine(t, Rect.fromLTWH(left, top, 300, h));
 
