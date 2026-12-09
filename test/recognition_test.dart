@@ -73,7 +73,6 @@ void main() {
       expect(f.manufacturer!.value, contains('ABC Pharma'));
       expect(f.composition!.value, contains('Paracetamol'));
     });
-
     test('expiry state', () {
       final now = DateTime(2026, 3, 20);
       expect(PackagingParser.expiryState('03/2026', now), ExpiryState.expiringSoon);
