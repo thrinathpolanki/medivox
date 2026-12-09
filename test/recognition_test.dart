@@ -99,7 +99,6 @@ void main() {
       final r = await matcher.match(fields, _stripText, [_med('Paracetamol', strength: '500 mg')]);
       expect(r.status, PackageStatus.likely);
     });
-
     test('a saved strength that cannot be read on the pack prevents Matched', () async {
       const noStrength = [];
       final lines = [_l('Paracetamol Tablets', 0, h: 40), _l('Each tablet contains Paracetamol', 50), _l('Mfd. by: ABC Pharma Ltd.', 70)];
