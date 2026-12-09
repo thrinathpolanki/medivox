@@ -89,7 +89,6 @@ void main() {
   group('matcher', () {
     const matcher = MedicineMatcher();
     final fields = PackagingParser.parse(_paracetamolStrip);
-
     test('name + strength + ingredients + manufacturer all agreeing is Matched (confirmed)', () async {
       final r = await matcher.match(fields, _stripText,
           [_med('Paracetamol', strength: '500 mg', composition: 'Paracetamol 500 mg', manufacturer: 'ABC Pharma')]);
