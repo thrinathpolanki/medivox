@@ -48,7 +48,6 @@ final _paracetamolStrip = [
   _l('Mfd. by: ABC Pharma Ltd.', 112),
 ];
 final _stripText = _paracetamolStrip.map((l) => l.text).join('\n');
-
 void main() {
   group('text utils', () {
     test('partial similarity tolerates split words and one misread letter', () {
