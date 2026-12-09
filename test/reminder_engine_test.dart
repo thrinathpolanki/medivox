@@ -93,7 +93,6 @@ void main() {
     await doses.reconcile(now: DateTime(2026, 1, 16, 12));
     expect((await doses.getItem(firstDoseId))!.status, DoseStatus.taken);
   });
-
   test('resync schedules the next 7 days of pending doses', () async {
     await service.resync(now: now);
     expect(gateway.pending.length, 7);
