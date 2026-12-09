@@ -55,7 +55,6 @@ void main() {
       expect(TextUtils.partialSimilarity('Paracetamol', ['paracetamoi']), greaterThan(0.85));
       expect(TextUtils.partialSimilarity('Paracetamol', ['azithromycin']), lessThan(0.5));
     });
-
     test('strengths: unit conversion, OCR digit confusion, different units differ', () {
       expect(Strength.findAll('Paracetamol IP 500 mg').single.display, '500 mg');
       expect(Strength.findAll('5OO mg').single.sameAs(Strength.findAll('500 mg').single), isTrue);
