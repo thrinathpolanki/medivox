@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:medivox/database/app_database.dart';
 import 'package:medivox/features/medicine/domain/medicine_models.dart';
 import 'package:medivox/features/medicine/domain/medicine_plan.dart';
-
 MedicationSchedule _s(String id, String period, String time, String dosage, String food,
         {String repeat = '1111111', DateTime? start, DateTime? end, bool enabled = true}) =>
     MedicationSchedule(
