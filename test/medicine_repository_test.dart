@@ -61,7 +61,6 @@ void main() {
     expect(after.schedules.map((s) => s.scheduleId), ['s1']);
     expect(after.schedules.single.dosage, '2 tablets');
   });
-
   test('delete cascades to children and removes photo files', () async {
     final id = await repo.registerMedicine(userId: 'u1', draft: draft());
     await repo.deleteMedicine(id);
