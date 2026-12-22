@@ -19,7 +19,6 @@ void main() {
     final d2 = d.copyWith(images: {...d.images, ImageSlot.stripBack1: 'b'});
     expect(d2.hasEnoughImages, isTrue);
   });
-
   test('repeat rule and text', () {
     final s = ScheduleDraft.create('a', SchedulePeriod.morning)
         .copyWith(repeatDays: [true, false, true, false, false, false, false]);
