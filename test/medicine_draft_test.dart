@@ -12,7 +12,6 @@ void main() {
     expect(s.copyWith(endDate: s.startDate.subtract(const Duration(days: 1))).error, isNotNull);
     expect(s.copyWith(endDate: s.startDate).error, isNull);
   });
-
   test('draft needs the configured minimum number of photos', () {
     const d = MedicineDraft(images: {ImageSlot.stripFront1: 'a'});
     expect(d.hasEnoughImages, isFalse);
