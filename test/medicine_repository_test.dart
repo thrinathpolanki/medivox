@@ -29,7 +29,6 @@ void main() {
     await repo.ensureProfile(userId: 'u1', storageMode: 'local');
   });
   tearDown(() => db.close());
-
   MedicineDraft draft() => MedicineDraft(
         info: const MedicineInfo(name: ' Paracetamol ', strength: '500 mg', dosage: '1 tablet'),
         images: const {ImageSlot.stripFront1: '/tmp/a.jpg', ImageSlot.stripBack1: '/tmp/b.jpg'},
