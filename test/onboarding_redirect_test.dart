@@ -33,7 +33,6 @@ void main() {
     expect(onboardingRedirect(done, '/welcome'), '/home');
     expect(onboardingRedirect(done, '/home'), isNull);
   });
-
   test('outdated legal version forces re-acknowledgement', () {
     final old = AppSettings(
       onboardingCompleted: true,
