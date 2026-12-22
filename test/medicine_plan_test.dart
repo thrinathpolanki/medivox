@@ -17,7 +17,6 @@ MedicationSchedule _s(String id, String period, String time, String dosage, Stri
       endDate: end,
       enabled: enabled,
     );
-
 MedicineDetail _d(List<MedicationSchedule> sch, {String? dosage}) {
   final now = DateTime(2026, 1, 1);
   return MedicineDetail(
