@@ -9,7 +9,6 @@ AppSettings _legalOk() => AppSettings(
       privacyAcknowledged: true,
       privacyVersion: LegalDocuments.privacyVersion,
     );
-
 void main() {
   test('fresh install is sent to welcome from any app route', () {
     expect(onboardingRedirect(const AppSettings(), '/home'), '/welcome');
