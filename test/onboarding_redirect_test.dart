@@ -19,7 +19,6 @@ void main() {
         termsAccepted: true, termsVersion: LegalDocuments.termsVersion);
     expect(onboardingRedirect(termsOnly, '/storage'), '/privacy');
   });
-
   test('language step requires a storage choice', () {
     expect(onboardingRedirect(_legalOk(), '/language'), '/storage');
     expect(
