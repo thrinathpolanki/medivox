@@ -21,7 +21,6 @@ void main() {
   late AppDatabase db;
   late _FakeStorage storage;
   late MedicineRepository repo;
-
   setUp(() async {
     db = AppDatabase(NativeDatabase.memory());
     storage = _FakeStorage();
