@@ -46,7 +46,6 @@ void main() {
     expect(d.medicine.reminderEnabled, isTrue);
     expect(d.thumbnailPath, contains('stripFront1'));
   });
-
   test('update keeps existing schedule ids, removes dropped ones, bumps revision', () async {
     final id = await repo.registerMedicine(userId: 'u1', draft: draft());
     final before = (await repo.watchOne(id).first)!;
