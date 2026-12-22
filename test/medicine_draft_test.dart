@@ -7,7 +7,6 @@ void main() {
     expect(s.copyWith(dosage: '1 tablet').error, isNull);
     expect(s.copyWith(dosage: 'x', repeatDays: List.filled(7, false)).error, isNotNull);
   });
-
   test('end date before start date is invalid', () {
     final s = ScheduleDraft.create('a', SchedulePeriod.night).copyWith(dosage: 'x');
     expect(s.copyWith(endDate: s.startDate.subtract(const Duration(days: 1))).error, isNotNull);
