@@ -3,7 +3,6 @@ import 'package:medivox/features/onboarding/domain/app_settings.dart';
 import 'package:medivox/features/onboarding/domain/legal_documents.dart';
 import 'package:medivox/features/onboarding/domain/storage_mode.dart';
 import 'package:medivox/routing/app_router.dart';
-
 AppSettings _legalOk() => AppSettings(
       termsAccepted: true,
       termsVersion: LegalDocuments.termsVersion,
