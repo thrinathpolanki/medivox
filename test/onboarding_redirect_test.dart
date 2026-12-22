@@ -26,7 +26,6 @@ void main() {
             _legalOk().copyWith(storageMode: StorageMode.local), '/language'),
         isNull);
   });
-
   test('completed users never return to onboarding or storage selection', () {
     final done = _legalOk()
         .copyWith(storageMode: StorageMode.local, onboardingCompleted: true);
