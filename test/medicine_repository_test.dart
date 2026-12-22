@@ -70,7 +70,6 @@ void main() {
     expect(await db.select(db.medicineImages).get(), isEmpty);
     expect(storage.deleted, contains(id));
   });
-
   test('search matches name and is scoped to the user', () async {
     await repo.registerMedicine(userId: 'u1', draft: draft());
     await repo.ensureProfile(userId: 'u2', storageMode: 'local');
