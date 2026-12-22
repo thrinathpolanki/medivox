@@ -17,7 +17,6 @@ class _FakeStorage implements ImageStorage {
   @override
   Future<void> discard(Iterable<String> p) async {}
 }
-
 void main() {
   late AppDatabase db;
   late _FakeStorage storage;
