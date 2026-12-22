@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medivox/features/medicine/domain/medicine_models.dart';
-
 void main() {
   test('schedule requires a typed dosage and at least one day', () {
     final s = ScheduleDraft.create('a', SchedulePeriod.morning);
