@@ -13,7 +13,6 @@ void main() {
   test('fresh install is sent to welcome from any app route', () {
     expect(onboardingRedirect(const AppSettings(), '/home'), '/welcome');
   });
-
   test('cannot skip terms or privacy', () {
     expect(onboardingRedirect(const AppSettings(), '/storage'), '/terms');
     final termsOnly = const AppSettings().copyWith(
