@@ -36,7 +36,6 @@ void main() {
           ScheduleDraft.create('s2', SchedulePeriod.night).copyWith(dosage: '1 tablet'),
         ],
       );
-
   test('register saves medicine, images and schedules together', () async {
     final id = await repo.registerMedicine(userId: 'u1', draft: draft());
     final d = (await repo.watchOne(id).first)!;
