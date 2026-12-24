@@ -11,7 +11,6 @@ class AdherenceStats {
     this.pending = 0,
     this.snoozed = 0,
   });
-
   factory AdherenceStats.from(Iterable<DoseItem> items) {
     var t = 0, m = 0, s = 0, p = 0, z = 0;
     for (final i in items) {
