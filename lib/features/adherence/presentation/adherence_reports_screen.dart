@@ -12,7 +12,6 @@ class AdherenceReportsScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<AdherenceReportsScreen> createState() => _State();
 }
-
 class _State extends ConsumerState<AdherenceReportsScreen> {
   bool _weekly = true;
 
