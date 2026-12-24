@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../core/utils/format.dart';
 import '../../reminders/data/reminder_providers.dart';
 import '../../reminders/domain/dose_models.dart';
