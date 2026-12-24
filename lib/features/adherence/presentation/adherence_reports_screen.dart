@@ -14,7 +14,6 @@ class AdherenceReportsScreen extends ConsumerStatefulWidget {
 }
 class _State extends ConsumerState<AdherenceReportsScreen> {
   bool _weekly = true;
-
   @override
   Widget build(BuildContext context) {
     final t = dateOnly(DateTime.now());
