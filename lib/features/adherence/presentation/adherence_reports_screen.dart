@@ -96,7 +96,6 @@ class _State extends ConsumerState<AdherenceReportsScreen> {
     );
   }
 }
-
 class _Bars extends StatelessWidget {
   const _Bars({required this.bars});
   final List<(String, AdherenceStats)> bars;
