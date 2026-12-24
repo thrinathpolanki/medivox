@@ -5,7 +5,6 @@ import '../../../core/utils/format.dart';
 import '../../reminders/data/reminder_providers.dart';
 import '../../reminders/domain/dose_models.dart';
 import '../domain/adherence_stats.dart';
-
 class MedicineWiseAdherenceScreen extends ConsumerWidget {
   const MedicineWiseAdherenceScreen({super.key});
 
