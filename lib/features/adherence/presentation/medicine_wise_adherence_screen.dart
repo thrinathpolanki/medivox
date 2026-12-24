@@ -7,7 +7,6 @@ import '../../reminders/domain/dose_models.dart';
 import '../domain/adherence_stats.dart';
 class MedicineWiseAdherenceScreen extends ConsumerWidget {
   const MedicineWiseAdherenceScreen({super.key});
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = dateOnly(DateTime.now());
