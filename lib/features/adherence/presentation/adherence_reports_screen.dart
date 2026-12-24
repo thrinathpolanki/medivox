@@ -100,7 +100,6 @@ class _State extends ConsumerState<AdherenceReportsScreen> {
 class _Bars extends StatelessWidget {
   const _Bars({required this.bars});
   final List<(String, AdherenceStats)> bars;
-
   @override
   Widget build(BuildContext context) {
     const maxH = 140.0;
