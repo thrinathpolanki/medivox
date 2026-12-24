@@ -6,7 +6,6 @@ import '../../../core/utils/format.dart';
 import '../../reminders/data/reminder_providers.dart';
 import '../../reminders/domain/dose_models.dart';
 import '../domain/adherence_stats.dart';
-
 class AdherenceReportsScreen extends ConsumerStatefulWidget {
   const AdherenceReportsScreen({super.key});
   @override
