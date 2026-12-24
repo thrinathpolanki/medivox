@@ -11,7 +11,6 @@ class DoseHistoryScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<DoseHistoryScreen> createState() => _State();
 }
-
 class _State extends ConsumerState<DoseHistoryScreen> {
   DoseStatus? _filter;
 
