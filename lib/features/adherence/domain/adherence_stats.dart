@@ -29,7 +29,6 @@ class AdherenceStats {
     }
     return AdherenceStats(taken: t, missed: m, skipped: s, pending: p, snoozed: z);
   }
-
   final int taken, missed, skipped, pending, snoozed;
   int get resolved => taken + missed + skipped;
   int get open => pending + snoozed;
