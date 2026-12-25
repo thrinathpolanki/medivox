@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/app_strings.g.dart';
 import '../onboarding/data/settings_controller.dart';
-
 /// The language in use: the saved choice, else the phone's language if we have
 /// a translation for it, else English.
 final Provider<String> languageCodeProvider = Provider<String>((ref) {
