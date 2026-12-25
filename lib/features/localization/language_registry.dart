@@ -1,5 +1,4 @@
 enum Capability { available, unverified, unavailable }
-
 /// Scripts the on-device OCR engine (Google ML Kit) can read.
 enum OcrScript { latin, devanagari }
 
