@@ -29,7 +29,6 @@ class LanguageInfo {
   Capability get tts => Capability.unverified;
   Capability get speechRecognition => Capability.unverified;
   Capability get offline => Capability.unverified;
-
   /// Scripts to run OCR with for this language. Latin is always included
   /// because medicine packaging is usually printed in English.
   Set<OcrScript> get ocrScripts => {OcrScript.latin, if (ocrScript != null) ocrScript!};
