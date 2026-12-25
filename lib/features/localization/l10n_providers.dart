@@ -8,6 +8,6 @@ final Provider<String> languageCodeProvider = Provider<String>((ref) {
   final device = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
   return kTranslatedCodes.contains(device) ? device : 'en';
 });
-/// Strings for non-widget code (speech, notifications).
+/// Strings for non-widget code (speech, 
 final Provider<AppL10n> l10nProvider =
     Provider<AppL10n>((ref) => AppL10n.forCode(ref.watch(languageCodeProvider)));
