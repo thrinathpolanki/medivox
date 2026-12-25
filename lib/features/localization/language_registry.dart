@@ -33,7 +33,6 @@ class LanguageInfo {
   /// because medicine packaging is usually printed in English.
   Set<OcrScript> get ocrScripts => {OcrScript.latin, if (ocrScript != null) ocrScript!};
 }
-
 const supportedLanguages = <LanguageInfo>[
   LanguageInfo('en', 'English', 'English', 'en-IN', ui: Capability.available),
   LanguageInfo('as', 'Assamese', 'অসমীয়া', 'as-IN', ui: Capability.unverified),
