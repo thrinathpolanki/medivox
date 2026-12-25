@@ -61,7 +61,6 @@ const supportedLanguages = <LanguageInfo>[
 /// Locale for the phone's text-to-speech. Languages without a translation use
 /// English text, so they are read with an English voice (never a mismatched one).
 String speechLocaleFor(LanguageInfo lang) => lang.ui == Capability.unavailable ? 'en-IN' : lang.bcp47;
-
 LanguageInfo? languageByCode(String? code) {
   for (final l in supportedLanguages) {
     if (l.code == code) return l;
