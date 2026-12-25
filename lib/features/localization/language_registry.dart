@@ -58,7 +58,6 @@ const supportedLanguages = <LanguageInfo>[
   LanguageInfo('te', 'Telugu', 'తెలుగు', 'te-IN', ui: Capability.unverified),
   LanguageInfo('ur', 'Urdu', 'اردو', 'ur-IN', ui: Capability.unverified, rtl: true),
 ];
-
 /// Locale for the phone's text-to-speech. Languages without a translation use
 /// English text, so they are read with an English voice (never a mismatched one).
 String speechLocaleFor(LanguageInfo lang) => lang.ui == Capability.unavailable ? 'en-IN' : lang.bcp47;
