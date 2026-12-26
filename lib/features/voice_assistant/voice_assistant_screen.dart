@@ -17,7 +17,7 @@ class VoiceAssistantScreen extends ConsumerStatefulWidget {
 class _State extends ConsumerState<VoiceAssistantScreen> {
   bool _listening = false;
   String _heard = '';
-  VoidCallback? _afterSpeech; // navigation happens after the reply has been spoken
+  VoidCallback? _afterSpeech; // navigation happens afte
   String _reply = 'Tap the microphone, then say a command. Say "help" to hear what I can do.';
   static const helpText = 'You can say: scan medicine. Read the medicine packaging. Read my medicines. '
       'What medicines should I take today. What medicines have I missed. Show my reminders. '
