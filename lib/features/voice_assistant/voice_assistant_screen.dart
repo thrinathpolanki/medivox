@@ -24,7 +24,7 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
       'Open my reports. Go home.';
   Future<void> _say(String text) async {
     final a = ref.read(settingsProvider).accessibility;
-    // Replies are English text, so they ar
+    // Replies are
     await ref.read(speechServiceProvider).speak([text], locale: 'en-IN', rate: a.speechRate, volume: a.speechVolume);
   }
   Future<void> _listen() async {
