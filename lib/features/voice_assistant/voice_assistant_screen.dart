@@ -23,7 +23,6 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
   static const helpText = 'You can say: scan medicine. Read the medicine packaging. Read my medicines. '
       'What medicines should I take today. What medicines have I missed. Show my reminders. '
       'Open my reports. Go home.';
-
   Future<void> _say(String text) async {
     final a = ref.read(settingsProvider).accessibility;
     // Replies are English text, so they are spoken with an English voice.
