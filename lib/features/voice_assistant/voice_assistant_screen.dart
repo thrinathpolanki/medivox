@@ -29,7 +29,6 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
     // Replies are English text, so they are spoken with an English voice.
     await ref.read(speechServiceProvider).speak([text], locale: 'en-IN', rate: a.speechRate, volume: a.speechVolume);
   }
-
   Future<void> _listen() async {
     if (_listening) return;
     await ref.read(speechServiceProvider).stop();
