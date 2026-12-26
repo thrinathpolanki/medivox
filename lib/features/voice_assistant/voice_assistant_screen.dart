@@ -9,7 +9,6 @@ import '../reminders/data/reminder_providers.dart';
 import '../reminders/domain/dose_models.dart';
 import '../speech/speech_providers.dart';
 import 'voice_intents.dart';
-
 class VoiceAssistantScreen extends ConsumerStatefulWidget {
   const VoiceAssistantScreen({super.key});
   @override
