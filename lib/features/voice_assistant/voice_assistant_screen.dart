@@ -14,7 +14,6 @@ class VoiceAssistantScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<VoiceAssistantScreen> createState() => _State();
 }
-
 class _State extends ConsumerState<VoiceAssistantScreen> {
   bool _listening = false;
   String _heard = '';
