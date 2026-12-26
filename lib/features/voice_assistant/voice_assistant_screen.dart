@@ -57,7 +57,6 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
     _afterSpeech = null;
     if (go != null && mounted) go();
   }
-
   Future<String> _handle(VoiceIntent intent, String words) async {
     switch (intent) {
       case VoiceIntent.scanMedicine:
