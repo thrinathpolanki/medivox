@@ -23,7 +23,6 @@ class MedicineRepository {
     final t = v?.trim();
     return (t == null || t.isEmpty) ? null : t;
   }
-
   Future<void> ensureProfile({
     required String userId,
     String? displayName,
