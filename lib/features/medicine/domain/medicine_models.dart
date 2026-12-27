@@ -37,7 +37,6 @@ enum SchedulePeriod {
   static SchedulePeriod byName(String n) => SchedulePeriod.values
       .firstWhere((e) => e.name == n, orElse: () => SchedulePeriod.custom);
 }
-
 enum FoodInstruction {
   beforeFood('Before food'),
   afterFood('After food'),
