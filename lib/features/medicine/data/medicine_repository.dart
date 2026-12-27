@@ -12,7 +12,6 @@ class MedicineRepository {
   /// Failures here never fail the save itself.
   final Future<void> Function()? onChanged;
   static const _uuid = Uuid();
-
   Future<void> _notify() async {
     try {
       await onChanged?.call();
