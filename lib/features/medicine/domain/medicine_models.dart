@@ -1,6 +1,5 @@
 import '../../../core/utils/format.dart';
 import '../../../database/app_database.dart';
-
 class MedicineConfig {
   /// Minimum photos needed before final submission (configurable).
   static const minImages = 2;
