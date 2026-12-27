@@ -17,7 +17,6 @@ class StoredImage {
   final String path;
   final String checksum;
 }
-
 abstract class ImageStorage {
   /// Copies a picked photo to app storage after basic quality checks.
   Future<StagedImage> stage(String sourcePath);
