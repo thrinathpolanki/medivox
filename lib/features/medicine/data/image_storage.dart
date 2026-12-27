@@ -12,7 +12,6 @@ class StagedImage {
   final String? path;
   final String? problem; // user-facing reason when rejected
 }
-
 class StoredImage {
   const StoredImage(this.slot, this.path, this.checksum);
   final ImageSlot slot;
