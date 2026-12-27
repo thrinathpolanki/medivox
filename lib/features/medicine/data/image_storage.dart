@@ -34,7 +34,6 @@ class FileImageStorage implements ImageStorage {
     await d.create(recursive: true);
     return d;
   }
-
   @override
   Future<StagedImage> stage(String sourcePath) async {
     final src = File(sourcePath);
