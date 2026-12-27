@@ -4,7 +4,6 @@ import 'package:uuid/uuid.dart';
 import '../../../database/app_database.dart';
 import '../domain/medicine_models.dart';
 import 'image_storage.dart';
-
 class MedicineRepository {
   MedicineRepository(this._db, this._images, {this.onChanged});
   final AppDatabase _db;
