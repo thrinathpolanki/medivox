@@ -10,7 +10,6 @@ class MedicineConfig {
     'Tablet', 'Capsule', 'Syrup', 'Injection', 'Ointment', 'Drops', 'Inhaler', 'Other',
   ];
 }
-
 enum ImageSlot {
   stripFront1('strip_front', 1, 'Strip front 1'),
   stripFront2('strip_front', 2, 'Strip front 2'),
