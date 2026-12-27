@@ -45,7 +45,6 @@ class MedicineRepository {
       ),
     );
   }
-
   Future<MedicineDetail> _load(Medicine m) async {
     final imgs = await (_db.select(_db.medicineImages)
           ..where((i) => i.medicineId.equals(m.medicineId)))
