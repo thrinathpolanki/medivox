@@ -71,7 +71,6 @@ class MedicineInfo {
       dosage,
       prescriptionReference,
       notes;
-
   MedicineInfo copyWith({
     String? name,
     String? genericName,
