@@ -19,7 +19,6 @@ class MedicineRepository {
       await onChanged?.call();
     } catch (_) {}
   }
-
   String? _nz(String? v) {
     final t = v?.trim();
     return (t == null || t.isEmpty) ? null : t;
