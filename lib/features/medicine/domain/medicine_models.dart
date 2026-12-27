@@ -23,7 +23,6 @@ enum ImageSlot {
   final int sequence;
   final String label;
 }
-
 enum SchedulePeriod {
   morning('Morning', 8, 0),
   afternoon('Afternoon', 14, 0),
