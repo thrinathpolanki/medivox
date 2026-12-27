@@ -75,7 +75,6 @@ class MedicineRepository {
     return sel.watchSingleOrNull().asyncMap<MedicineDetail?>(
         (m) async => m == null ? null : await _load(m));
   }
-
   MedicationSchedulesCompanion _scheduleRow(String medicineId, ScheduleDraft s) {
     return MedicationSchedulesCompanion.insert(
       scheduleId: s.id,
