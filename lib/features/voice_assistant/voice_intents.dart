@@ -12,7 +12,7 @@ enum VoiceIntent {
   unknown,
 }
 /// Rule-based command matcher. Eng
-/// an English locale and the words below are English.
+/// an English locale and the words below are 
 class VoiceIntentParser {
   static VoiceIntent parse(String raw) {
     final t = raw.toLowerCase();
