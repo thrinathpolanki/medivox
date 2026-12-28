@@ -11,7 +11,6 @@ enum VoiceIntent {
   help,
   unknown,
 }
-
 /// Rule-based command matcher. English only for now: speech is recognised with
 /// an English locale and the words below are English.
 class VoiceIntentParser {
