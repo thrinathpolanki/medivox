@@ -115,7 +115,6 @@ class _State extends ConsumerState<VoiceAssistantScreen> {
         return 'Sorry, I did not understand "$words". Say help to hear what I can do.';
     }
   }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
