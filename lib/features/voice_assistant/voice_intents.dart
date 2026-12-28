@@ -16,7 +16,6 @@ class VoiceIntentParser {
     final t = raw.toLowerCase();
     bool has(String w) => t.contains(w);
     bool any(List<String> ws) => ws.any(has);
-
     if (any(['help', 'what can you do', 'commands'])) return VoiceIntent.help;
     if (has('read') && any(['packag', 'label', 'box', 'strip'])) return VoiceIntent.readPackaging;
     if (has('scan') || has('identify') || (has('what medicine') && any(['this', 'that']))) {
