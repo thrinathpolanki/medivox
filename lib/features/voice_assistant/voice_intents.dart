@@ -12,7 +12,6 @@ enum VoiceIntent {
   unknown,
 }
 /// Rule-based 
-/// an English locale 
 class VoiceIntentParser {
   static VoiceIntent parse(String raw) {
     final t = raw.toLowerCase();
