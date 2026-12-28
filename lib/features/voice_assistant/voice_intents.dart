@@ -34,7 +34,6 @@ class VoiceIntentParser {
     if (any(['home', 'main screen', 'dashboard'])) return VoiceIntent.goHome;
     return VoiceIntent.unknown;
   }
-
   /// Spoken yes/no for confirmations.
   static bool? yesNo(String? raw) {
     if (raw == null) return null;
