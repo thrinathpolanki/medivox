@@ -11,7 +11,7 @@ enum VoiceIntent {
   help,
   unknown,
 }
-/// Rule-based command matcher.
+/// Rule-based 
 /// an English locale 
 class VoiceIntentParser {
   static VoiceIntent parse(String raw) {
