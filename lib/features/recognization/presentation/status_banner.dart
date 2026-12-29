@@ -20,7 +20,6 @@ class StatusBanner extends StatelessWidget {
     };
     return StatusBanner(icon: icon, color: color, text: headline, detail: detail);
   }
-
   @override
   Widget build(BuildContext context) => Semantics(
         liveRegion: true,
