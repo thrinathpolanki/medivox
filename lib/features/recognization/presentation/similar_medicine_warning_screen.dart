@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../speech/speech_providers.dart';
 import '../data/recognition_providers.dart';
 import '../data/similar_medicine_checker.dart';
