@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../speech/speech_providers.dart';
 import '../data/recognition_providers.dart';
 import '../data/similar_medicine_checker.dart';
-
 class SimilarMedicineWarningScreen extends ConsumerWidget {
   const SimilarMedicineWarningScreen({super.key, this.focusId});
   final String? focusId;
