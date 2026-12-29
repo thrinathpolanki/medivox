@@ -9,7 +9,6 @@ class StatusBanner extends StatelessWidget {
   final Color color;
   final String text;
   final String? detail;
-
   factory StatusBanner.forStatus(PackageStatus s, String headline, {String? detail}) {
     final (icon, color) = switch (s) {
       PackageStatus.confirmed => (Icons.verified, AppColors.success),
