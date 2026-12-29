@@ -6,7 +6,6 @@ class TextUtils {
 
   static String normalize(String s) =>
       s.toLowerCase().replaceAll(_punct, ' ').replaceAll(_spaces, ' ').trim();
-
   static List<String> tokens(String s) {
     final n = normalize(s);
     return n.isEmpty ? <String>[] : n.split(' ');
