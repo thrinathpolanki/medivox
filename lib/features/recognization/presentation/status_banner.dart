@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../domain/recognition_models.dart';
-
 /// Icon + words + colour, so meaning never depends on colour alone.
 class StatusBanner extends StatelessWidget {
   const StatusBanner({super.key, required this.icon, required this.color, required this.text, this.detail});
