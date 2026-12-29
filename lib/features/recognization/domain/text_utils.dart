@@ -38,9 +38,7 @@ class TextUtils {
 
   /// Best similarity between [needle] and any run of consecutive OCR tokens.
   /// Tolerates OCR splitting a word ("Para cetamol") and small misreads.
-  /// Very short needles (under 4 letters) must match exactly.
-  /// Collapses letters/digits that OCR commonly confuses (0/o, 1/l/i, 5/s, 8/b, rn/m, vv/w)
-  /// so a misread character costs nothing.
+  /// Very short needles (under 4 letters)
   static String fold(String s) => s
       .replaceAll('rn', 'm')
       .replaceAll('vv', 'w')
