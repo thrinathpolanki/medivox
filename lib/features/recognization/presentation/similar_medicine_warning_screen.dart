@@ -13,7 +13,6 @@ class SimilarMedicineWarningScreen extends ConsumerWidget {
     final s = (m.strength ?? '').trim();
     return s.isEmpty ? m.medicineName : '${m.medicineName} $s';
   }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(similarWarningsProvider);
