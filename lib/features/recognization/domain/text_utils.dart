@@ -29,7 +29,7 @@ class TextUtils {
     return prev[b.length];
   }
 
-  /// 1.0 = identical, 0.0 = nothing in common (after normalising).
+  /// 1.0 = identical, 0.0 = nothing in
   static double similarity(String a, String b) {
     final x = normalize(a).replaceAll(' ', ''), y = normalize(b).replaceAll(' ', '');
     if (x.isEmpty || y.isEmpty) return 0;
