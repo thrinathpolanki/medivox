@@ -7,7 +7,6 @@ import '../data/similar_medicine_checker.dart';
 class SimilarMedicineWarningScreen extends ConsumerWidget {
   const SimilarMedicineWarningScreen({super.key, this.focusId});
   final String? focusId;
-
   String _t(w, bool first) {
     final m = (first ? w.a : w.b).medicine;
     final s = (m.strength ?? '').trim();
