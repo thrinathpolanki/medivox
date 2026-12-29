@@ -3,7 +3,6 @@ import 'dart:math' as math;
 class TextUtils {
   static final _punct = RegExp(r'[^\p{L}\p{N}\s]', unicode: true);
   static final _spaces = RegExp(r'\s+');
-
   static String normalize(String s) =>
       s.toLowerCase().replaceAll(_punct, ' ').replaceAll(_spaces, ' ').trim();
   static List<String> tokens(String s) {
